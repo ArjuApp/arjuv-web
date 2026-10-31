@@ -6,6 +6,8 @@ import imgIndustry from '../assets/solution-industry.webp';
 import imgCloud from '../assets/solution-cloud.webp';
 import imgAi from '../assets/solution-ai.webp';
 
+import imgDevops from '../assets/solution-devops.webp';
+
 const services = [
   {
     title: 'Software a la medida',
@@ -17,6 +19,22 @@ const services = [
     scope: "Un alcance inicial puede incluir levantamiento del proceso, prototipo, desarrollo por etapas, pruebas y documentación.",
     alt: 'Software a la medida: escena ilustrativa de aplicación tecnológica',
     image: imgSoftware,
+  },
+  {
+    title: 'Infraestructuras, Cloud y DevOps',
+    kicker: 'TU TECNOLOGÍA, SIEMPRE EN PIE',
+    description: 'Mantenemos tus aplicaciones en la nube estables, seguras y actualizadas, con herramientas de calidad que previenen fallas.',
+    tags: 'Cloud · CI/CD · Calidad',
+    intro: "Una aplicación en producción necesita cuidado continuo. Definimos procesos para desplegar, monitorear y mantener tus aplicaciones en la nube, apoyados en herramientas que verifican la calidad en cada cambio.",
+    items: [
+      "Infraestructura en la nube definida como código, con ambientes de desarrollo, pruebas y producción.",
+      "Pipelines de integración y despliegue continuo (CI/CD) con pruebas automáticas y revisiones de calidad de código.",
+      "Monitoreo, registros y alertas para detectar incidentes y medir disponibilidad y rendimiento.",
+      "Respaldos, plan de recuperación, gestión de actualizaciones y revisiones de seguridad y costos.",
+    ],
+    scope: "El alcance depende de la plataforma cloud, la arquitectura actual y los niveles de servicio esperados. Iniciamos con un diagnóstico de la infraestructura y de los procesos de despliegue y mantenimiento.",
+    alt: 'Infraestructuras, Cloud y DevOps: imagen pendiente',
+    image: imgDevops,
   },
   {
     title: 'Automatización de procesos',
@@ -41,17 +59,6 @@ const services = [
     image: imgData,
   },
   {
-    title: 'Instrumentación y monitoreo',
-    kicker: 'LO QUE OCURRE, VISIBLE',
-    description: 'Integra señales y variables de tus equipos para visualizar procesos, registrar históricos y detectar desviaciones.',
-    tags: 'Sensores · IoT · Telemetría',
-    intro: "Lleva variables de campo a una vista operativa que permita consultar tendencias, registrar eventos y detectar desviaciones con contexto.",
-    items: ["Captura de señales y lecturas de sensores y equipos.", "Integración con sistemas de control y adquisición de datos cuando sea técnicamente viable.", "Visualización de variables, históricos y alertas de referencia."],
-    scope: "El alcance de instrumentación, protocolos, instalación física, control y soporte debe definirse después de revisar los equipos y las condiciones del sitio.",
-    alt: 'Instrumentación y monitoreo: escena ilustrativa de aplicación tecnológica',
-    image: imgIndustry,
-  },
-  {
     title: 'Integración y soluciones IT',
     kicker: 'TUS SISTEMAS, EN EL MISMO EQUIPO',
     description: 'Conecta aplicaciones, datos e infraestructura para que la información acompañe cada paso de tu operación.',
@@ -73,12 +80,23 @@ const services = [
     alt: 'Inteligencia artificial aplicada: escena ilustrativa de aplicación tecnológica',
     image: imgAi,
   },
+  {
+    title: 'Instrumentación y monitoreo',
+    kicker: 'LO QUE OCURRE, VISIBLE',
+    description: 'Integra señales y variables de tus equipos para visualizar procesos, registrar históricos y detectar desviaciones.',
+    tags: 'Sensores · IoT · Telemetría',
+    intro: "Lleva variables de campo a una vista operativa que permita consultar tendencias, registrar eventos y detectar desviaciones con contexto.",
+    items: ["Captura de señales y lecturas de sensores y equipos.", "Integración con sistemas de control y adquisición de datos cuando sea técnicamente viable.", "Visualización de variables, históricos y alertas de referencia."],
+    scope: "El alcance de instrumentación, protocolos, instalación física, control y soporte debe definirse después de revisar los equipos y las condiciones del sitio.",
+    alt: 'Instrumentación y monitoreo: escena ilustrativa de aplicación tecnológica',
+    image: imgIndustry,
+  },
 ];
 
 const total = String(services.length).padStart(2, '0');
 ---
 
-<section id="services" class="solutions-cinema" aria-label="Nuestras soluciones" data-service-count={services.length}>
+<section id="services" class="solutions-cinema" aria-label="Nuestras soluciones" data-service-count={services.length} style={`--count: ${services.length}`}>
   <div class="solutions-scene">
     <div class="section-heading">
       <div>
@@ -180,7 +198,7 @@ const total = String(services.length).padStart(2, '0');
     --nav-h: 84px;
     --blue: #002991;
     --night: #06172f;
-    height: 390svh;
+    height: calc(var(--count, 6) * 65svh);
     position: relative;
     background: #fafbf9;
     color: #10213f;
@@ -624,7 +642,7 @@ const total = String(services.length).padStart(2, '0');
   @media (max-width: 720px) {
     .solutions-cinema {
       --nav-h: 70px;
-      height: 330svh;
+      height: calc(var(--count, 6) * 55svh);
     }
     .solutions-scene {
       width: calc(100% - 40px);

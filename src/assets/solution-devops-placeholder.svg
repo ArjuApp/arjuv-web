@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a2a66"/>
+      <stop offset="1" stop-color="#06172f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#g)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="3">
+    <rect x="560" y="300" width="480" height="300" rx="20"/>
+    <path d="M640 600v60M960 600v60M600 660h400"/>
+  </g>
+  <text x="800" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" fill="#ffffff" fill-opacity=".55">Imagen pendiente</text>
+  <text x="800" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#ffffff" fill-opacity=".35">Infraestructuras, Cloud y DevOps</text>
+</svg>
