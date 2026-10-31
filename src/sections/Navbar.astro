@@ -5,53 +5,177 @@ import LogoArjuv from '../components/LogoArjuv.astro';
 
 <nav
   id="navbar"
-  class="fixed top-0 left-0 w-full z-50 bg-white px-8 py-4 transition-all duration-300 border-b border-gray-200/60"
+  class="fixed top-0 left-0 w-full z-50 border-b"
 >
-  <div class="max-w-7xl mx-auto flex items-center justify-between">
-    <!-- Logo izquierda -->
-    <div class="shrink-0">
-      <a href="/">
-        <Logo class="h-10 w-auto" color="#002991" />
-      </a>
-    </div>
+  <div class="nav-inner">
+    <a href="#home" class="brand nav-logo" aria-label="ARJUV, inicio">
+      <Logo class="brand-mark" color="#002991" />
+      <LogoArjuv class="brand-word" color="#002991" />
+    </a>
 
-    <!-- Links centrados -->
-    <ul class="hidden md:flex items-center gap-8">
-      <li>
-        <a href="#home" class="text-gray-700 hover:text-primary font-medium transition-colors">
-          Inicio
-        </a>
-      </li>
-      <li>
-        <a href="#services" class="text-gray-700 hover:text-primary font-medium transition-colors">
-          ¿Qué Ofrecemos?
-        </a>
-      </li>
-      <li>
-        <a href="#ours" class="text-gray-700 hover:text-primary font-medium transition-colors">
-          Nuestra Cultura
-        </a>
-      </li>
-      <li>
-        <a href="#process" class="text-gray-700 hover:text-primary font-medium transition-colors">
-          ¿Cómo Trabajamos?
-        </a>
-      </li>
-      <li>
-        <a href="#benefits" class="text-gray-700 hover:text-primary font-medium transition-colors">
-          Beneficios
-        </a>
-      </li>
+    <ul class="nav-links">
+      <li><a href="#home" class="nav-link">Inicio</a></li>
+      <li><a href="#services" class="nav-link">¿Qué Ofrecemos?</a></li>
+      <li><a href="#ours" class="nav-link">Nuestra Cultura</a></li>
+      <li><a href="#process" class="nav-link">¿Cómo Trabajamos?</a></li>
+      <li><a href="#benefits" class="nav-link">Beneficios</a></li>
     </ul>
 
-    <!-- Logo letras derecha -->
-    <div class="shrink-0">
-      <a href="/">
-        <LogoArjuv class="h-8 w-auto" color="#002991" />
-      </a>
-    </div>
+    <a href="#services" class="nav-cta">
+      Hablemos de tu proyecto
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+    </a>
   </div>
 </nav>
 
+<style>
+  .nav-inner {
+    width: min(1240px, calc(100% - 96px));
+    margin: 0 auto;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .brand :global(.brand-mark) {
+    width: 34px;
+    height: 34px;
+  }
+  .brand :global(.brand-word) {
+    width: 78px;
+    height: auto;
+  }
+  .nav-links {
+    display: none;
+    align-items: center;
+    gap: 28px;
+  }
+  .nav-link {
+    font-size: 12px;
+    font-weight: 550;
+    white-space: nowrap;
+  }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    border: 1px solid #ffffff45;
+    background: #ffffff12;
+    backdrop-filter: blur(10px);
+    color: white;
+    font-size: 11px;
+    font-weight: 550;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition:
+      background 0.3s,
+      border-color 0.3s,
+      transform 0.2s;
+  }
+  .nav-cta svg {
+    width: 17px;
+    height: 17px;
+  }
+  .nav-cta:hover {
+    transform: translateY(-2px);
+  }
+  #navbar.is-scrolled .nav-cta {
+    background: #002991;
+    border-color: #002991;
+  }
+  #navbar.is-scrolled .nav-cta:hover {
+    background: #1749bd;
+  }
+  @media (min-width: 768px) {
+    .nav-links {
+      display: flex;
+    }
+  }
+  @media (max-width: 1180px) {
+    .nav-inner {
+      width: calc(100% - 64px);
+      gap: 20px;
+    }
+    .nav-links {
+      gap: 18px;
+    }
+    .nav-link {
+      font-size: 10px;
+    }
+    .nav-cta {
+      font-size: 10px;
+      padding: 11px 12px;
+      gap: 10px;
+    }
+  }
+  @media (max-width: 720px) {
+    .nav-inner {
+      width: calc(100% - 40px);
+      height: 70px;
+    }
+    .brand :global(.brand-mark) {
+      width: 30px;
+      height: 30px;
+    }
+    .nav-cta {
+      font-size: 9px;
+      padding: 10px 12px;
+      gap: 8px;
+    }
+    .nav-cta svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+  #navbar {
+    background: transparent;
+    border-color: #ffffff18;
+    transition:
+      background 0.35s,
+      box-shadow 0.35s,
+      border-color 0.35s;
+  }
+  #navbar .nav-logo {
+    filter: brightness(0) invert(1);
+    transition: filter 0.35s;
+  }
+  #navbar .nav-link {
+    color: #edf3ff;
+    transition: color 0.35s;
+  }
+  #navbar .nav-link:hover {
+    color: #b9d0ff;
+  }
+  #navbar.is-scrolled {
+    background: #fafbf9f5;
+    backdrop-filter: blur(16px);
+    border-color: #10213f10;
+    box-shadow: 0 4px 25px #06172f04;
+  }
+  #navbar.is-scrolled .nav-logo {
+    filter: none;
+  }
+  #navbar.is-scrolled .nav-link {
+    color: #31466b;
+  }
+  #navbar.is-scrolled .nav-link:hover {
+    color: #002991;
+  }
+</style>
 
-<div class="h-[72px]"></div>
+<script>
+  const navbar = document.getElementById('navbar');
+  const update = () => navbar?.classList.toggle('is-scrolled', window.scrollY > 40);
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+</script>

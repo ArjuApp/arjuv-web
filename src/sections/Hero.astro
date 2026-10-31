@@ -1,55 +1,484 @@
 ---
-import LogoArjuv from '../components/LogoArjuv.astro';
-import heroImage from '../assets/hero.jpg';
+import heroImage from '../assets/hero-industry.webp';
 ---
 
-<section id="home" class="relative bg-blue-100 h-[200vh]">
-  
-  <div id="hero-pin" class="h-screen flex flex-col items-center justify-start md:justify-start overflow-hidden sticky top-0">
-  
-    <h1
-      id="hero-title"
-      class="text-4xl sm:text-4xl md:text-5xl lg:text-8xl font-bold text-gray-900 text-center max-w-6xl leading-tight mt-32 md:mt-40 px-4 sm:px-6 z-10"
-    >
-      Impulsamos tu crecimiento creando mejores experiencias
-    </h1>
+<section id="home" class="cine-hero" aria-label="Conectamos lo que mueve tu empresa">
+  <div class="hero-scene">
+    <div class="hero-media">
+      <img
+        src={heroImage.src}
+        alt="Escena ilustrativa de una ingeniera consultando un equipo de instrumentación industrial"
+        width="1672"
+        height="941"
+        fetchpriority="high"
+      />
+      <div class="hero-shade"></div>
+    </div>
+    <div class="hero-grain" aria-hidden="true"></div>
 
-  
-    <div
-      id="hero-card"
-      class="absolute bottom-0 translate-y-[5%] xl:translate-y-1/3 w-[85vw] sm:w-[70vw] xl:w-md h-[50vh] sm:h-[45vh] md:h-auto rounded-2xl md:rounded-3xl bg-white shadow-2xl overflow-hidden z-20 flex flex-col"
-    >
-  
-      <div class="flex items-center justify-center py-3 sm:py-4 px-4 sm:px-6 border-b border-gray-100">
-        <LogoArjuv class="h-6 sm:h-8 w-auto" color="#002991" />
-      </div>
-  
-      <div class="w-full flex-1 min-h-0 relative overflow-hidden">
-        <img
-          src={heroImage.src}
-          alt="Hero"
-          class="w-full h-full object-cover"
-        />
-        <h2
-          id="hero-cta-text"
-          class="absolute bottom-4 right-4 sm:bottom-8 sm:right-6 md:bottom-16 md:right-8 text-2xl sm:text-3xl md:text-4xl lg:text-6xl xl:text-8xl font-bold text-white translate-x-[110%]"
-        >
-          ¿Listo para modernizar?
-        </h2>
+    <div class="hero-container cine-hero-copy">
+      <div class="eyebrow"><span class="tiny-square"></span> SOFTWARE · INTELIGENCIA ARTIFICIAL · CIENCIA DE DATOS</div>
+      <h1>
+        <span class="hero-line">Creando</span>
+        <span class="hero-line">mejores</span>
+        <span class="hero-line accent-line">exepriencias.</span>
+      </h1>
+      <div class="hero-intro">
+        <p>
+          Impulsamos tu crecimiento con tecnología que optimiza procesos y mejora experiencias.
+        </p>
+        <a class="hero-button" href="#services">
+          Hablemos de tu proyecto
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+        </a>
       </div>
     </div>
+
+    <div class="hero-insight">
+      <span class="insight-target" aria-hidden="true"></span>
+      <div>
+        <p>EL INICIO DE UNA MEJOR DECISIÓN</p>
+        <b>Cada idea cuenta.</b>
+        <p>Automatización + software + inteligencia</p>
+      </div>
+    </div>
+
+    <div class="hero-bottom hero-container">
+      <a href="#services" class="scroll-cue">
+        <span class="scroll-cue-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>
+        </span>
+        <span>DESLIZA PARA CONECTAR LAS IDEAS</span>
+      </a>
+      <span class="hero-index">01 <i></i> DE LA IDEA A LA IMPLEMENTACIÓN</span>
+    </div>
+
+    <div class="hero-scroll-track" aria-hidden="true"><i></i></div>
+    <span class="hero-image-note">Imagen ilustrativa creada para esta propuesta.</span>
   </div>
 </section>
 
 <style>
-    h1 {
-		font-family: 'Montserrat Variable', sans-serif;
-        line-height: 1;
-	}
+  .cine-hero {
+    --night: #06172f;
+    --sky: #b9d0ff;
+    --mint: #65dec8;
+    height: 190svh;
+    position: relative;
+    background: var(--night);
+    color: white;
+    isolation: isolate;
+  }
+  .hero-scene {
+    height: 100svh;
+    min-height: 620px;
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: inset(0 0 0 round 0);
+    will-change: clip-path;
+  }
+  .hero-media > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.04);
+    will-change: transform;
+  }
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, #03142ee8 0%, #03142ea6 30%, #03142e32 66%, #03142e14),
+      linear-gradient(0deg, #03142ec9, transparent 40%, #03142e40);
+  }
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.45' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hero-container {
+    width: min(1240px, calc(100% - 96px));
+    margin: 0 auto;
+  }
+  .cine-hero-copy {
+    position: relative;
+    padding-top: clamp(145px, 22svh, 235px);
+    z-index: 2;
+    will-change: transform, opacity;
+    pointer-events: none;
+  }
+  .cine-hero-copy > * {
+    pointer-events: auto;
+  }
+  .eyebrow {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    line-height: 1.5;
+    color: #cfddf8;
+    margin-bottom: 28px;
+  }
+  .tiny-square {
+    width: 6px;
+    height: 6px;
+    background: #a6c2ff;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  h1 {
+    font-family: 'Montserrat Variable', sans-serif;
+    font-size: clamp(58px, 6.9vw, 106px);
+    line-height: 1.02;
+    letter-spacing: -0.065em;
+    font-weight: 750;
+    max-width: 850px;
+    color: white;
+  }
+  .hero-line {
+    display: block;
+    color: white;
+    transform-origin: left center;
+  }
+  h1 .accent-line {
+    color: var(--sky);
+  }
+  .hero-intro {
+    display: flex;
+    align-items: flex-end;
+    gap: 35px;
+    margin-top: 28px;
+  }
+  .hero-intro p {
+    font-size: 12px;
+    color: #d0daec;
+    line-height: 1.8;
+    max-width: 340px;
+  }
+  .hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 21px;
+    background: #fff;
+    color: #002991;
+    border: 1px solid #fff;
+    padding: 13px 17px;
+    border-radius: 4px;
+    font-weight: 550;
+    font-size: 10px;
+    line-height: 1.4;
+    transition:
+      background 0.2s,
+      transform 0.2s;
+  }
+  .hero-button:hover {
+    background: #e9f0ff;
+    transform: translateY(-2px);
+  }
+  .hero-button svg {
+    width: 17px;
+    height: 17px;
+  }
+  .hero-bottom {
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #c1cee5;
+    z-index: 4;
+  }
+  .scroll-cue {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+  }
+  .scroll-cue-icon {
+    border: 1px solid #ffffff45;
+    border-radius: 50%;
+    height: 34px;
+    width: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .scroll-cue svg {
+    width: 12px;
+    height: 12px;
+    animation: scroll-cue 1.7s ease-in-out infinite;
+  }
+  .hero-index {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-index i {
+    width: 30px;
+    height: 1px;
+    background: #a3b8dd80;
+  }
+  .hero-scroll-track {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 100%;
+    background: #ffffff18;
+    z-index: 3;
+  }
+  .hero-scroll-track i {
+    display: block;
+    height: 100%;
+    background: var(--mint);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .hero-image-note {
+    position: absolute;
+    bottom: 12px;
+    right: 25px;
+    font-size: 6px;
+    color: #bdcce3b0;
+  }
+  .hero-insight {
+    position: absolute;
+    right: 4%;
+    top: 60%;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    opacity: 0;
+    transform: translateY(30px);
+    will-change: transform, opacity;
+    z-index: 3;
+  }
+  .insight-target {
+    width: 75px;
+    height: 75px;
+    border: 1px solid #ffffff88;
+    position: relative;
+    border-radius: 50%;
+  }
+  .insight-target::before,
+  .insight-target::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    inset: 12px;
+    border: 1px solid #65dec8b0;
+  }
+  .insight-target::after {
+    inset: 32px;
+    background: var(--mint);
+    border: 0;
+    box-shadow: 0 0 25px #65dec8;
+  }
+  .hero-insight small {
+    font-size: 7px;
+    letter-spacing: 0.13em;
+    color: #b3c9ee;
+  }
+  .hero-insight b {
+    font-family: 'Montserrat Variable', sans-serif;
+    font-size: 38px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    display: block;
+    line-height: 1.4;
+    margin-top: 6px;
+  }
+  .hero-insight p {
+    font-size: 11px;
+    color: #bccce7;
+    margin-top: 5px;
+  }
 
-    h2 {
-        font-family: 'Montserrat Variable', sans-serif;
+  @keyframes scroll-cue {
+    0%,
+    100% {
+      transform: translateY(-3px);
     }
+    50% {
+      transform: translateY(3px);
+    }
+  }
+
+  @media (min-width: 1550px) {
+    .cine-hero-copy {
+      padding-top: 24svh;
+    }
+  }
+  @media (max-height: 760px) and (min-width: 721px) {
+    .hero-scene {
+      min-height: 600px;
+    }
+    .cine-hero-copy {
+      padding-top: 150px;
+    }
+    h1 {
+      font-size: 74px;
+    }
+    .hero-intro {
+      margin-top: 24px;
+    }
+    .hero-bottom {
+      bottom: 27px;
+    }
+  }
+  @media (max-width: 1050px) {
+    h1 {
+      font-size: 78px;
+    }
+    .hero-intro {
+      gap: 23px;
+    }
+    .hero-intro p {
+      font-size: 11px;
+    }
+    .hero-insight {
+      right: 3%;
+    }
+    .hero-insight b {
+      font-size: 31px;
+    }
+    .hero-insight small {
+      font-size: 6px;
+    }
+    .insight-target {
+      width: 60px;
+      height: 60px;
+    }
+    .insight-target::after {
+      inset: 26px;
+    }
+  }
+  @media (max-width: 720px) {
+    .cine-hero {
+      height: 155svh;
+    }
+    .hero-scene {
+      min-height: 650px;
+    }
+    .hero-container {
+      width: calc(100% - 40px);
+    }
+    .hero-media > img {
+      object-position: 59% center;
+    }
+    .hero-shade {
+      background:
+        linear-gradient(90deg, #03142ec7, #03142e30),
+        linear-gradient(0deg, #03142ee8, transparent 80%, #03142e70);
+    }
+    .cine-hero-copy {
+      padding-top: clamp(155px, 24svh, 220px);
+    }
+    .eyebrow {
+      font-size: 6px;
+      letter-spacing: 0.12em;
+      margin-bottom: 24px;
+      gap: 8px;
+    }
+    h1 {
+      font-size: clamp(46px, 11vw, 76px);
+      line-height: 1.04;
+      letter-spacing: -0.06em;
+    }
+    .hero-intro {
+      display: block;
+      margin-top: 27px;
+    }
+    .hero-intro p {
+      font-size: 11px;
+      line-height: 1.9;
+      max-width: 290px;
+    }
+    .hero-button {
+      margin-top: 23px;
+      font-size: 10px;
+      padding: 13px 16px;
+    }
+    .hero-bottom {
+      bottom: 30px;
+    }
+    .hero-index {
+      display: none;
+    }
+    .hero-image-note {
+      font-size: 5px;
+      right: 18px;
+      bottom: 10px;
+    }
+    .hero-insight {
+      left: 25px;
+      right: 20px;
+      top: 66%;
+      gap: 20px;
+    }
+    .hero-insight b {
+      font-size: 32px;
+    }
+    .hero-insight small {
+      font-size: 6px;
+    }
+    .hero-insight p {
+      font-size: 10px;
+    }
+    .insight-target {
+      width: 53px;
+      height: 53px;
+      flex-shrink: 0;
+    }
+    .insight-target::before {
+      inset: 10px;
+    }
+    .insight-target::after {
+      inset: 23px;
+    }
+  }
+  @media (max-width: 390px) {
+    h1 {
+      font-size: 44px;
+    }
+    .hero-intro p {
+      font-size: 10px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cine-hero {
+      height: 100svh;
+      min-height: 650px;
+    }
+    .hero-scene {
+      position: relative;
+      height: 100%;
+      min-height: 650px;
+    }
+    .hero-insight {
+      display: none;
+    }
+    .scroll-cue svg {
+      animation: none;
+    }
+  }
 </style>
 
 <script>
@@ -58,59 +487,60 @@ import heroImage from '../assets/hero.jpg';
 
   gsap.registerPlugin(ScrollTrigger);
 
-  const heroSection = document.getElementById('home');
-  const heroTitle = document.getElementById('hero-title');
-  const heroCard = document.getElementById('hero-card');
-  const heroCtaText = document.getElementById('hero-cta-text');
+  const hero = document.querySelector<HTMLElement>('#home.cine-hero');
+  const media = hero?.querySelector<HTMLElement>('.hero-media');
+  const image = media?.querySelector<HTMLElement>('img');
+  const copy = hero?.querySelector<HTMLElement>('.cine-hero-copy');
+  const insight = hero?.querySelector<HTMLElement>('.hero-insight');
+  const track = hero?.querySelector<HTMLElement>('.hero-scroll-track i');
 
-  if (heroSection && heroTitle && heroCard && heroCtaText) {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: heroSection,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 1,
-        pin: '#hero-pin',
-      },
-    });
+  if (hero && media && image && copy && insight && track) {
+    const mm = gsap.matchMedia();
 
-    // Card: sube desde abajo (translateY 50% → 0) y se expande al ancho/alto completo
-    tl.to(
-      heroCard,
+    mm.add(
       {
-        y: 0,
-        width: '100%',
-        height: '100%',
-        borderRadius: '0px',
-        duration: 1,
-        ease: 'none',
+        motion: '(prefers-reduced-motion: no-preference)',
+        mobile: '(max-width: 720px)',
       },
-      0
-    );
+      (context) => {
+        const { motion, mobile } = context.conditions as { motion: boolean; mobile: boolean };
+        if (!motion) return;
 
-    // Título: se reduce y sube hasta desaparecer
-    tl.to(
-      heroTitle,
-      {
-        scale: 0.6,
-        y: -200,
-        opacity: 0,
-        duration: 1,
-        ease: 'none',
-      },
-      0
-    );
+        const insetX = mobile ? 2 : 2.2;
+        const tl = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: hero,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: true,
+          },
+        });
 
-    // Texto CTA: se desliza desde fuera (derecha) hacia dentro de la tarjeta
-    tl.to(
-      heroCtaText,
-      {
-        xPercent: 0,
-        x: 0,
-        duration: 0.2,
-        ease: 'none',
-      },
-      0.8
+        // La imagen pasa de tarjeta con bordes redondeados a pantalla completa
+        tl.fromTo(
+          media,
+          { clipPath: `inset(1.2% ${insetX}% 2% round 17px)` },
+          { clipPath: 'inset(0% 0% 0% round 0px)', duration: 1 },
+          0
+        );
+        tl.fromTo(image, { scale: 1.04, yPercent: 0 }, { scale: 1.19, yPercent: -2, duration: 1 }, 0);
+
+        // El texto principal se desvanece y sube
+        tl.fromTo(copy, { opacity: 1 }, { opacity: 0, duration: 0.4167 }, 0);
+        tl.fromTo(copy, { y: 0, scale: 1 }, { y: -100, scale: 0.96, duration: 1 }, 0);
+
+        // El insight aparece en la segunda mitad
+        tl.fromTo(insight, { opacity: 0 }, { opacity: 1, duration: 0.3125 }, 0.32);
+        tl.fromTo(insight, { y: 35 }, { y: 0, duration: 0.4 }, 0.32);
+
+        // Barra de progreso
+        tl.fromTo(track, { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0);
+
+        return () => {
+          gsap.set([media, image, copy, insight, track], { clearProps: 'all' });
+        };
+      }
     );
   }
 </script>
