@@ -297,7 +297,10 @@ button:focus-visible, a:focus-visible, [tabindex='0']:focus-visible { outline: 2
 .flow-line::after { content: ''; position: absolute; right: 0; top: -2px; width: 4px; height: 4px; background: var(--mint); border-radius: 50%; }
 .signal-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; margin-top: 26px; }
 .signal-step { position: relative; padding-top: 12px; border-top: 1px solid #294366; color: #d3e0f4; }
-.signal-step::before { content: ''; position: absolute; top: -1px; left: 0; width: 100%; height: 1px; background: var(--mint); transform-origin: left; }
+.signal-step::before { content: ''; position: absolute; top: -1px; left: 0; width: 100%; height: 1px; background: var(--mint); transform: scaleX(var(--step-progress, 1)); transform-origin: left; }
+.has-motion .signal-step { color: #9db3d1; }
+.has-motion .signal-step.active { color: white; }
+.has-motion .signal-step.complete { color: #c0d3ed; }
 .signal-step > span { font-size: 8px; margin-right: 12px; color: #9dbde7; }
 .signal-step > b { font-size: 13px; font-weight: 500; }
 .signal-step > p { font-size: 10px; margin-top: 6px; line-height: 1.7; color: #a5bbda; }
@@ -323,11 +326,19 @@ button:focus-visible, a:focus-visible, [tabindex='0']:focus-visible { outline: 2
 .process-output b { display: block; font-size: 11px; letter-spacing: 0; font-weight: 500; color: #3e5b86; margin-top: 3px; }
 .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 23px; margin-top: 32px; }
 .process-grid article { position: relative; min-width: 0; }
+.process-grid article:not(:last-child)::before,
 .process-grid article:not(:last-child)::after { content: ''; position: absolute; top: 17px; left: 46px; width: calc(100% - 23px); height: 1px; background: #b8c9e3; }
+.process-grid article:not(:last-child)::before { background: var(--blue); transform: scaleX(var(--step-progress, 1)); transform-origin: left; z-index: 1; }
 .step { width: 35px; height: 35px; border: 1px solid #b5c9eb; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--blue); font-size: 9px; background: #f9fbff; position: relative; z-index: 1; }
 .process-grid h3 { margin-top: 14px; font-size: 13px; font-weight: 700; }
 .process-grid p { font-size: 11px; line-height: 1.8; color: var(--muted); margin-top: 12px; }
 .deliverable { display: block; font-size: 9px; line-height: 1.8; color: #526d94; padding-top: 14px; border-top: 1px solid #d4deed; margin-top: 16px; }
+.has-motion .process-grid h3 { color: #617493; transition: color 0.3s; }
+.has-motion .process-grid article.active h3,
+.has-motion .process-grid article.complete h3 { color: var(--blue); }
+.has-motion .process-grid article.active .step,
+.has-motion .process-grid article.complete .step { background: var(--blue); border-color: var(--blue); color: white; }
+.has-motion .step { transition: background 0.3s, color 0.3s; }
 @media (min-width: 961px) and (min-height: 780px) {
   .is-cinematic .industry { height: 240svh; padding: 0; }
   .is-cinematic .signal-scene, .is-cinematic .process-scene { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; padding: 32px 0 22px; }
@@ -347,20 +358,12 @@ button:focus-visible, a:focus-visible, [tabindex='0']:focus-visible { outline: 2
   .is-cinematic .signal-flow { margin-top: 15px; padding-top: 13px; }
   .is-cinematic .signal-steps { margin-top: 20px; }
   .is-cinematic .signal-caption { padding-top: 15px; }
-  .is-cinematic .signal-step { color: #9db3d1; }
-  .is-cinematic .signal-step::before { transform: scaleX(0); transition: transform 0.45s; }
-  .is-cinematic .signal-step.active { color: white; }
-  .is-cinematic .signal-step.active::before, .is-cinematic .signal-step.complete::before { transform: scaleX(1); }
   .is-cinematic .signal-caption { margin-top: auto; }
   .is-cinematic .process { height: 220svh; padding: 0; }
   .is-cinematic .process-showcase { flex: 1; min-height: 0; max-height: 315px; }
   .is-cinematic .process-photo { height: 100%; }
   .is-cinematic .process-grid { margin-top: 27px; }
   .is-cinematic .process-grid p, .is-cinematic .deliverable { display: none; }
-  .is-cinematic .process-grid h3 { color: #617493; transition: color 0.3s; }
-  .is-cinematic .process-grid article.active h3, .is-cinematic .process-grid article.complete h3 { color: var(--blue); }
-  .is-cinematic .process-grid article.active .step, .is-cinematic .process-grid article.complete .step { background: var(--blue); border-color: var(--blue); color: white; }
-  .is-cinematic .step { transition: background 0.3s, color 0.3s; }
 }
 @media (max-width: 1180px) {
   .container { width: calc(100% - 64px); }
@@ -383,7 +386,9 @@ button:focus-visible, a:focus-visible, [tabindex='0']:focus-visible { outline: 2
   .process-grid { grid-template-columns: 1fr; gap: 0; }
   .process-grid article { padding: 0 0 28px 59px; }
   .process-grid article:last-child { padding-bottom: 0; }
+  .process-grid article:not(:last-child)::before,
   .process-grid article:not(:last-child)::after { top: 40px; left: 17px; width: 1px; height: calc(100% - 40px); }
+  .process-grid article:not(:last-child)::before { transform: scaleY(var(--step-progress, 1)); transform-origin: top; }
   .step { position: absolute; top: 0; left: 0; }
   .process-grid h3 { font-size: 17px; margin-top: 3px; }
   .process-grid p { font-size: 12px; margin-top: 8px; }
@@ -446,7 +451,7 @@ button:focus-visible, a:focus-visible, [tabindex='0']:focus-visible { outline: 2
   to { transform: scale(1.5); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .signal-caption svg { transition: none; }
+  .signal-caption svg, .process-grid h3, .step { transition: none; }
 }
 </style>
 
@@ -509,11 +514,16 @@ button:focus-visible, a:focus-visible, [tabindex='0']:focus-visible { outline: 2
       });
     });
 
-    // Las escenas se fijan solo cuando hay espacio para mostrar todo el contenido.
-    const cinematic = window.matchMedia('(min-width: 961px) and (min-height: 780px) and (prefers-reduced-motion: no-preference)');
+    // El movimiento funciona en todos los tamaños; solo las escenas fijas necesitan espacio adicional.
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    const cinematic = window.matchMedia('(min-width: 961px) and (min-height: 780px)');
+    const verticalTimeline = window.matchMedia('(max-width: 960px)');
     const industry = root.querySelector<HTMLElement>('#industria')!;
     const method = root.querySelector<HTMLElement>('#proceso')!;
     const signalScene = root.querySelector<HTMLElement>('.signal-scene')!;
+    const signalConnection = root.querySelector<HTMLElement>('.signal-connection')!;
+    const signalGrid = root.querySelector<HTMLElement>('.signal-steps')!;
+    const processGrid = root.querySelector<HTMLElement>('.process-grid')!;
     const signalSteps = [...root.querySelectorAll<HTMLElement>('.signal-step')];
     const processSteps = [...root.querySelectorAll<HTMLElement>('.process-grid article')];
     const sourcePhoto = root.querySelector<HTMLElement>('.signal-source > img')!;
@@ -538,7 +548,7 @@ button:focus-visible, a:focus-visible, [tabindex='0']:focus-visible { outline: 2
       processSteps.forEach((step, i) => {
         step.classList.toggle('active', i === index);
         step.classList.toggle('complete', i < index);
-        if (i === index && cinematic.matches) step.setAttribute('aria-current', 'step');
+        if (i === index && motion.matches) step.setAttribute('aria-current', 'step');
         else step.removeAttribute('aria-current');
       });
       const step = processSteps[index];
@@ -547,7 +557,7 @@ button:focus-visible, a:focus-visible, [tabindex='0']:focus-visible { outline: 2
       stageDescription.textContent = step.dataset.description!;
       stageOutput.textContent = step.dataset.output!;
       spotlightAnimation?.cancel();
-      if (cinematic.matches) {
+      if (motion.matches && cinematic.matches) {
         spotlightAnimation = spotlight.animate(
           [{ opacity: 0.3, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
           { duration: 450, easing: 'ease-out' },
@@ -557,36 +567,70 @@ button:focus-visible, a:focus-visible, [tabindex='0']:focus-visible { outline: 2
 
     function update() {
       frame = 0;
-      if (!cinematic.matches) return;
+      if (!motion.matches) return;
       const navHeight = parseFloat(getComputedStyle(root!).getPropertyValue('--nav-h'));
-      const signalProgress = progress(industry, navHeight);
-      signalScene.style.setProperty('--signal-progress', String(clamp(signalProgress * 1.6)));
+      const activationLine = navHeight + (window.innerHeight - navHeight) * 0.72;
+      const gridProgress = (grid: HTMLElement) => {
+        const bounds = grid.getBoundingClientRect();
+        return clamp((activationLine - bounds.top) / Math.max(1, bounds.height));
+      };
+      const signalProgress = cinematic.matches ? progress(industry, navHeight) : gridProgress(signalGrid);
+      const connectionBounds = signalConnection.getBoundingClientRect();
+      const routeProgress = cinematic.matches
+        ? clamp(signalProgress * 1.6)
+        : clamp((activationLine - connectionBounds.top) / Math.max(1, connectionBounds.height));
+      signalScene.style.setProperty('--signal-progress', String(routeProgress));
       const signalIndex = Math.min(signalSteps.length - 1, Math.floor(signalProgress * signalSteps.length));
       signalSteps.forEach((step, i) => {
+        step.style.setProperty('--step-progress', String(clamp(signalProgress * signalSteps.length - i)));
         step.classList.toggle('active', i === signalIndex);
         step.classList.toggle('complete', i < signalIndex);
       });
-      sourcePhoto.style.transform = `scale(${1.12 - signalProgress * 0.12}) translateY(${-signalProgress * 3}%)`;
-      const processProgress = progress(method, navHeight);
-      setStage(Math.min(processSteps.length - 1, Math.floor(processProgress * processSteps.length)));
-      processPhoto.style.transform = `scale(${1.1 - processProgress * 0.1})`;
+      if (cinematic.matches) {
+        sourcePhoto.style.transform = `scale(${1.12 - signalProgress * 0.12}) translateY(${-signalProgress * 3}%)`;
+        processPhoto.style.transform = `scale(${1.1 - progress(method, navHeight) * 0.1})`;
+      }
+
+      if (!cinematic.matches && verticalTimeline.matches) {
+        // En móvil la línea azul sigue la posición real de cada etapa, incluso con textos de distinta altura.
+        let activeStage = 0;
+        processSteps.forEach((step, i) => {
+          const bounds = step.getBoundingClientRect();
+          const dot = step.querySelector<HTMLElement>('.step')!.getBoundingClientRect();
+          if (dot.top + dot.height / 2 <= activationLine) activeStage = i;
+          step.style.setProperty('--step-progress', String(clamp((activationLine - bounds.top - 40) / Math.max(1, bounds.height - 40))));
+        });
+        setStage(activeStage);
+      } else {
+        const processProgress = cinematic.matches ? progress(method, navHeight) : gridProgress(processGrid);
+        processSteps.forEach((step, i) => {
+          step.style.setProperty('--step-progress', String(clamp(processProgress * processSteps.length - i)));
+        });
+        setStage(Math.min(processSteps.length - 1, Math.floor(processProgress * processSteps.length)));
+      }
     }
 
     function schedule() {
-      if (cinematic.matches && !frame) frame = requestAnimationFrame(update);
+      if (motion.matches && !frame) frame = requestAnimationFrame(update);
     }
 
     function syncMotion() {
       currentStage = -1;
-      root!.classList.toggle('is-cinematic', cinematic.matches);
-      if (!cinematic.matches) {
+      root!.classList.toggle('has-motion', motion.matches);
+      root!.classList.toggle('is-cinematic', motion.matches && cinematic.matches);
+      sourcePhoto.style.removeProperty('transform');
+      processPhoto.style.removeProperty('transform');
+      spotlightAnimation?.cancel();
+      if (!motion.matches) {
         if (frame) cancelAnimationFrame(frame);
         frame = 0;
-        spotlightAnimation?.cancel();
         signalScene.style.removeProperty('--signal-progress');
-        sourcePhoto.style.removeProperty('transform');
-        processPhoto.style.removeProperty('transform');
         setStage(0);
+        [...signalSteps, ...processSteps].forEach((step) => {
+          step.style.removeProperty('--step-progress');
+          step.classList.remove('active');
+          step.classList.add('complete');
+        });
       }
       schedule();
       // Las animaciones GSAP vecinas también deben recalcular las nuevas alturas.
@@ -596,7 +640,9 @@ button:focus-visible, a:focus-visible, [tabindex='0']:focus-visible { outline: 2
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
     window.addEventListener('pageshow', schedule);
+    window.addEventListener('load', schedule);
     cinematic.addEventListener('change', syncMotion);
+    motion.addEventListener('change', syncMotion);
     document.fonts.ready.then(schedule);
     syncMotion();
   }
