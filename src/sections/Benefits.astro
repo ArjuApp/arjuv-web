@@ -1,195 +1,601 @@
 ---
-import benefits1 from '../assets/benefits1.png';
-import benefits2 from '../assets/benefits2.png';
-import benefits3 from '../assets/benefits3.png';
-import benefits4 from '../assets/benefits4.png';
+import industryImage from '../assets/process-industry.webp';
+import automationImage from '../assets/solution-automation.webp';
+import teamImage from '../assets/process-team.webp';
 
-import LittleTitle from '../components/LittleTitle.astro';
-
-const benefits = [
+const scenarios = [
   {
-    chip: 'Experiencias memorables',
-    phrase: 'Creamos experiencias que las personas recuerdan y disfrutan.',
-    description: 'Diseñamos productos digitales intuitivos, rápidos y atractivos, enfocados en las necesidades reales de tus usuarios. Cada interacción está pensada para aumentar la satisfacción, fortalecer la confianza en tu marca y convertir visitantes en clientes fieles.',
-    image: benefits1,
-    bg: 'bg-blue-100',
+    key: 'software',
+    title: 'Una plataforma diseñada alrededor de tu negocio',
+    intro: 'Escenario ilustrativo: una empresa gestiona clientes, pedidos e inventario en herramientas separadas. Su equipo repite tareas y necesita una solución que siga su forma de trabajar.',
+    items: [
+      'Reto: información duplicada, tareas manuales y herramientas que limitan la operación.',
+      'Solución propuesta: software a la medida con módulos de gestión, perfiles por rol e integración con los sistemas de la empresa.',
+      'Qué se mediría: tiempo dedicado a tareas administrativas, trazabilidad de pedidos y disponibilidad de información para decidir.',
+    ],
+    scope: 'Este escenario muestra una aplicación posible, no un resultado garantizado. El alcance se define a partir de tus procesos, usuarios, sistemas y prioridades de negocio.',
+    interest: 'Software a la medida',
   },
   {
-    chip: 'Automatización inteligente',
-    phrase: 'Automatizamos procesos para que tu negocio avance más rápido.',
-    description: 'Implementamos soluciones impulsadas por inteligencia artificial y automatización que reducen tareas repetitivas, minimizan errores y optimizan los tiempos operativos. Así, tu equipo puede enfocarse en actividades estratégicas mientras la tecnología trabaja por ti.',
-    image: benefits2,
-    bg: 'bg-indigo-100',
+    key: 'workflow',
+    title: 'Un proceso empresarial trazable',
+    intro: 'Escenario ilustrativo: las solicitudes internas circulan por correo y hojas de cálculo, con poca claridad sobre responsables y tiempos.',
+    items: [
+      'Reto: estados dispersos y tareas de seguimiento manual.',
+      'Solución propuesta: un portal con formularios, reglas de aprobación, estados y notificaciones.',
+      'Qué se mediría: tiempo de ciclo, solicitudes pendientes y carga de seguimiento manual.',
+    ],
+    scope: 'Este ejemplo es una aplicación posible de automatización; el alcance y las reglas se definen con el equipo responsable del proceso.',
+    interest: 'Automatización de procesos',
   },
   {
-    chip: 'Información centralizada',
-    phrase: 'Toda tu información en un solo lugar, siempre disponible.',
-    description: 'Integramos los datos de tus diferentes sistemas en una única plataforma segura y organizada. Esto facilita la consulta de información en tiempo real, mejora la toma de decisiones y elimina la duplicidad de datos y procesos.',
-    image: benefits3,
-    bg: 'bg-sky-100',
-  },
-  {
-    chip: 'Tecnología preparada para crecer',
-    phrase: 'Construimos soluciones que crecen junto con tu empresa.',
-    description: 'Desarrollamos aplicaciones con arquitecturas modernas, escalables y de alto rendimiento, capaces de adaptarse al crecimiento de tu negocio. Nuestras soluciones están preparadas para incorporar nuevas funcionalidades, soportar más usuarios y responder a las necesidades del futuro sin perder estabilidad.',
-    image: benefits4,
-    bg: 'bg-violet-100',
+    key: 'field',
+    title: 'Datos desde el lugar de trabajo',
+    intro: 'Escenario ilustrativo: técnicos registran inspecciones y mediciones en formatos que después deben transcribirse en oficina.',
+    items: [
+      'Reto: doble digitación y dificultad para asociar lecturas, equipos y evidencias.',
+      'Solución propuesta: aplicación de campo con formularios, identificación de activos y registro de novedades.',
+      'Qué se mediría: integridad de registros, tiempo de consolidación y trazabilidad de inspecciones.',
+    ],
+    scope: 'La conectividad, los dispositivos y los requisitos de trabajo sin conexión se evalúan para definir el diseño.',
+    interest: 'Software a la medida',
   },
 ];
 ---
 
-<section id="benefits" class="relative bg-white" style="height: 450vh;">
-  <div id="benefits-pin" class="h-screen flex flex-col items-center justify-center px-6 sticky top-0 overflow-hidden">
-
-    <div class="flex flex-col items-center justify-center gap-12">
-        <LittleTitle title='Beneficios' />
-    
-        <!-- Título de la sección -->
-        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-primary text-center mb-12">
-          ¿Por qué elegirnos?
-        </h2>
-    </div>
-
-    <!-- Contenedor de tarjetas apiladas -->
-    <div class="relative w-full max-w-[1200px] h-[480px]">
-      {benefits.map((benefit, index) => (
-        <div
-          class={`benefit-card absolute inset-x-0 mx-auto w-full max-w-[1200px] h-[480px] rounded-3xl overflow-hidden ${benefit.bg}`}
-          data-index={index}
-        >
-          <div class="flex flex-col md:flex-row h-full pt-12 md:pt-0">
-            <!-- Imagen -->
-            <div class="hidden md:block md:w-1/2 h-full overflow-hidden">
-              <img
-                src={benefit.image.src}
-                alt={benefit.chip}
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <!-- Contenido -->
-            <div class="w-full md:w-1/2 flex flex-col justify-center p-6 md:p-12">
-              <!-- Chip -->
-              <span class="inline-block w-fit text-xs font-semibold text-primary bg-primary/10 px-3 py-1.5 rounded-full mb-4">
-                {benefit.chip}
-              </span>
-              <!-- Frase -->
-              <h3 class="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight mb-4">
-                {benefit.phrase}
-              </h3>
-              <!-- Descripción -->
-              <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                {benefit.description}
-              </p>
+<div id="benefits" class="applications-block">
+  <section class="section applications" id="aplicaciones" aria-labelledby="applications-title">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">
+            <span class="tiny-square" aria-hidden="true"></span> ASÍ SE PUEDE APLICAR</div>
+          <h2 id="applications-title">Problemas reales.<br>
+            <span>Posibilidades concretas.</span>
+          </h2>
+        </div>
+        <div>
+          <p>Imagina lo que una solución conectada puede hacer por tu empresa.</p>
+          <span class="editorial-note">Escenarios ilustrativos, no casos de éxito de clientes.</span>
+        </div>
+      </div>
+      <div class="case-grid">
+        <article class="case">
+          <div aria-hidden="true" class="case-art art-operations">
+            <img class="case-photo" src={industryImage.src} width={industryImage.width} height={industryImage.height} alt="" loading="lazy">
+            <div class="case-photo-shade"></div>
+            <div class="mock-window">
+              <div class="mock-title">
+                <span class="tiny-square" aria-hidden="true"></span> GESTIÓN EMPRESARIAL <span>•••</span>
+              </div>
+              <div class="mini-stats">
+                <div>
+                  <small>Pedidos</small>
+                  <b>128 <em>activos</em>
+                  </b>
+                </div>
+                <div>
+                  <small>Entregas</small>
+                  <b>86<em>%</em>
+                  </b>
+                </div>
+              </div>
+              <div class="mini-bars">
+                <i style="--h:35%"></i>
+                <i style="--h:48%"></i>
+                <i style="--h:42%"></i>
+                <i style="--h:69%"></i>
+                <i style="--h:59%"></i>
+                <i style="--h:80%"></i>
+                <i style="--h:72%"></i>
+                <i style="--h:92%"></i>
+                <i style="--h:83%"></i>
+              </div>
+              <div class="mock-bottom">TU EMPRESA <span>Datos de ejemplo</span>
+              </div>
             </div>
           </div>
-        </div>
-      ))}
+          <div class="case-content">
+            <span class="case-category">SOFTWARE ESPECIALIZADO</span>
+            <h3 id="case-title-software">Tu operación, en un software hecho para ti.</h3>
+            <p>Conecta clientes, pedidos e inventario en una plataforma diseñada para tus procesos y preparada para crecer contigo.</p>
+            <button type="button" class="text-link" data-case="software" aria-haspopup="dialog" aria-controls="applications-dialog" aria-describedby="case-title-software">Explorar escenario <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+        <article class="case">
+          <div aria-hidden="true" class="case-art art-workflow">
+            <img class="case-photo" src={automationImage.src} width={automationImage.width} height={automationImage.height} alt="" loading="lazy">
+            <div class="case-photo-shade"></div>
+            <div class="workflow-node">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 2H5v20h14V7l-5-5Zm0 0v5h5M8 12h8m-8 4h6"/>
+              </svg>
+              <span>Solicitud recibida</span>
+              <svg class="node-check" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m5 12 4 4L19 6"/>
+              </svg>
+            </div>
+            <div class="workflow-connector"></div>
+            <div class="workflow-node">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="2" width="7" height="7" rx="2"/>
+                <rect x="15" y="15" width="7" height="7" rx="2"/>
+                <path d="M9 5h7a3 3 0 0 1 3 3v3m-3-3 3 3 3-3M5 9v7a3 3 0 0 0 3 3h3m-3-3 3 3-3 3"/>
+              </svg>
+              <span>Validación automática</span>
+              <svg class="node-check" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m5 12 4 4L19 6"/>
+              </svg>
+            </div>
+            <div class="workflow-connector"></div>
+            <div class="workflow-node blue-node">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m5 12 4 4L19 6"/>
+              </svg>
+              <span>Aprobación y registro</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14"/>
+              </svg>
+            </div>
+          </div>
+          <div class="case-content">
+            <span class="case-category">PROCESOS EMPRESARIALES</span>
+            <h3 id="case-title-workflow">Del correo y la hoja de cálculo a un flujo digital.</h3>
+            <p>Organiza solicitudes, aprobaciones y documentos con responsables, estados e historial en un solo lugar.</p>
+            <button type="button" class="text-link" data-case="workflow" aria-haspopup="dialog" aria-controls="applications-dialog" aria-describedby="case-title-workflow">Explorar escenario <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+        <article class="case">
+          <div aria-hidden="true" class="case-art art-field">
+            <img class="case-photo" src={teamImage.src} width={teamImage.width} height={teamImage.height} alt="" loading="lazy">
+            <div class="case-photo-shade"></div>
+            <div class="phone">
+              <div class="phone-notch"></div>
+              <div class="phone-title">arjuv <span>campo</span>
+              </div>
+              <small>INSPECCIÓN #024</small>
+              <b>Todo bajo control.</b>
+              <div class="phone-row">
+                <span>Lectura registrada</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6"/>
+                </svg>
+              </div>
+              <div class="phone-row">
+                <span>Evidencia adjunta</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6"/>
+                </svg>
+              </div>
+              <div class="phone-row">
+                <span>Equipo identificado</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6"/>
+                </svg>
+              </div>
+              <div class="phone-button">Guardar inspección <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14"/>
+                </svg>
+              </div>
+            </div>
+            <div class="field-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 18a5 5 0 1 1 .4-10A7 7 0 0 1 21 11a3.5 3.5 0 0 1-1 7h-3m-5 4V12m-4 4 4-4 4 4"/>
+              </svg>
+              <span>Campo y oficina,<br>
+                <b>conectados.</b>
+              </span>
+            </div>
+          </div>
+          <div class="case-content">
+            <span class="case-category">SERVICIOS Y TRABAJO EN CAMPO</span>
+            <h3 id="case-title-field">Información confiable, desde el lugar de trabajo.</h3>
+            <p>Digitaliza inspecciones, mediciones y novedades para centralizar la información de tus equipos.</p>
+            <button type="button" class="text-link" data-case="field" aria-haspopup="dialog" aria-controls="applications-dialog" aria-describedby="case-title-field">Explorar escenario <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+      </div>
     </div>
+  </section>
+
+<dialog id="applications-dialog" aria-labelledby="scenario-title-software">
+  <div class="dialog-top">
+    <span class="dialog-eyebrow"><span class="tiny-square" aria-hidden="true"></span> ESCENARIO ILUSTRATIVO</span>
+    <button type="button" data-close-scenario aria-label="Cerrar escenario" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+    </button>
   </div>
-</section>
+  {scenarios.map((scenario, index) => (
+    <div class="scenario-detail" data-case-detail={scenario.key} data-contact={`mailto:contacto@arjuv.com?subject=${encodeURIComponent(scenario.interest)}`} hidden={index !== 0}>
+      <h2 class="scenario-title" id={`scenario-title-${scenario.key}`}>{scenario.title}</h2>
+      <p>{scenario.intro}</p>
+      <h3>Del reto a la solución</h3>
+      <ul>{scenario.items.map((item) => <li>{item}</li>)}</ul>
+      <p class="scope-note">{scenario.scope}</p>
+    </div>
+  ))}
+  <a class="dialog-cta" data-scenario-contact href="mailto:contacto@arjuv.com?subject=Software%20a%20la%20medida">
+    Conversemos sobre esta solución
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+  </a>
+</dialog>
+</div>
 
 <style>
-  h2, h3 {
-    font-family: 'Montserrat Variable', sans-serif;
+
+.applications-block {
+  --blue: #002991;
+  --ink: #10213f;
+  --muted: #627087;
+  --line: #dfe5ee;
+  --night: #06172f;
+  --heading: 'Montserrat Variable', sans-serif;
+  --font: 'Poppins', sans-serif;
+  --nav-h: 84px;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.applications-block, section { scroll-margin-top: var(--nav-h); }
+.applications { padding: 95px 0; background: #fff; }
+h2, h3 { font-family: var(--heading); font-weight: 750; }
+h2 { font-size: 39px; line-height: 1.16; letter-spacing: -0.04em; }
+h2 span { color: var(--blue); }
+h3 { line-height: 1.35; letter-spacing: -0.025em; }
+svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+button { cursor: pointer; font: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px solid #5797ff; outline-offset: 5px; }
+.container { width:min(1240px,calc(100% - 96px));margin:0 auto }
+.section { padding:108px 0 }
+.eyebrow { font-size:10px;letter-spacing:.15em;font-weight:700;display:flex;gap:11px;align-items:center;color:var(--blue);line-height:1.5;margin-bottom:24px }
+.tiny-square { width:6px;height:6px;background:var(--blue);display:inline-block;flex-shrink:0 }
+.text-link { display:inline-flex;align-items:center;gap:15px;font-size:12px;color:var(--blue);font-weight:650;border:0;background:none;padding:0 }
+.text-link svg { width:15px;height:15px;transition:transform .2s }
+.text-link:hover svg { transform:translate(2px,-2px) }
+.section-heading { display:flex;justify-content:space-between;gap:60px;align-items:flex-end;margin-bottom:44px }
+.section-heading>p, .section-heading>div:last-child>p { max-width:330px;font-size:13px;color:var(--muted);line-height:1.85;padding-bottom:3px }
+.section-heading .eyebrow { margin-bottom:20px }
+.applications { background:#fff }
+.editorial-note { font-size:9px;display:block;color:#8b96a7;margin-top:10px }
+.case-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:23px }
+.case { border:1px solid var(--line);border-radius:8px;overflow:hidden }
+.case-art { height:242px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center }
+.art-operations { background:#e6edf8;background-image:radial-gradient(#00299118 1px,transparent 1px);background-size:16px 16px;padding:20px }
+.mock-window { border:1px solid #d6e1f1;background:#fff;border-radius:7px;width:93%;padding:16px;transform:rotate(-4deg);box-shadow:0 12px 20px #0d2f7320 }
+.mock-title { display:flex;align-items:center;gap:6px;font-size:6px;letter-spacing:.08em;color:#5d7192;font-weight:600 }
+.mock-title .tiny-square { width:4px;height:4px }
+.mock-title>span:last-child { margin-left:auto }
+.mini-stats { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px }
+.mini-stats small { display:block;font-size:6px;color:#7e8ba2 }
+.mini-stats b { font-family:var(--heading);font-size:22px;letter-spacing:-.04em;font-weight:650 }
+.mini-stats em { font-style:normal;font-size:8px;color:#9aa6b9;font-weight:400 }
+.mini-bars { height:68px;display:flex;align-items:flex-end;gap:7px;border-bottom:1px solid #e8edf4;margin-top:5px }
+.mini-bars i { height:var(--h);flex:1;background:#8db1ed;border-radius:2px 2px 0 0 }
+.mini-bars i:nth-child(3n) { background:var(--blue) }
+.mock-bottom { margin-top:10px;display:flex;justify-content:space-between;font-size:5px;color:#7a8eab;letter-spacing:.05em }
+.art-workflow { flex-direction:column;background:#ecf3f0 }
+.workflow-node { display:flex;align-items:center;gap:12px;padding:13px 15px;width:78%;background:#fff;box-shadow:0 6px 15px #123a2b08;border:1px solid #dde8e2;border-radius:5px;font-size:9px }
+.workflow-node svg { width:17px;height:17px;color:#597e70 }
+.workflow-node svg:last-child { margin-left:auto;width:12px;height:12px }
+.workflow-connector { height:20px;border-left:1px dashed #9dbdaf }
+.workflow-node.blue-node { background:var(--blue);border-color:var(--blue);color:white }
+.workflow-node.blue-node svg { color:white }
+.art-field { background:#e9edf5;background-image:linear-gradient(40deg,transparent 48%,#00299105 49%,transparent 50%);background-size:27px 27px;align-items:flex-start }
+.phone { background:#fff;border:5px solid #173461;width:155px;border-radius:22px;padding:12px 12px 22px;margin-top:24px;margin-left:-42px;box-shadow:0 10px 20px #00299115;transform:rotate(-7deg) }
+.phone-notch { width:45px;height:5px;background:#173461;margin:-8px auto 12px;border-radius:0 0 7px 7px }
+.phone-title { font-family:var(--heading);color:var(--blue);font-size:13px;font-weight:800;letter-spacing:-1px;border-bottom:1px solid #e6ecf4;padding-bottom:8px }
+.phone-title>span { font-family:var(--font);font-weight:400;color:#8394ac;font-size:7px;letter-spacing:0;float:right;padding-top:5px }
+.phone>small { font-size:5px;letter-spacing:.06em;color:#8798af;display:block;margin-top:12px }
+.phone>b { font-size:9px;letter-spacing:-.02em;display:block;margin-top:3px }
+.phone-row { display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #edf1f7;padding:7px 0;font-size:6px;color:#65748d }
+.phone-row svg { width:10px;height:10px;color:#228975 }
+.phone-button { font-size:6px;background:var(--blue);color:white;padding:8px 6px;border-radius:3px;margin-top:10px;display:flex;align-items:center;justify-content:space-between }
+.phone-button svg { width:9px;height:9px }
+.field-badge { position:absolute;right:18px;bottom:25px;display:flex;gap:7px;align-items:center;padding:10px 14px;background:white;border-radius:5px;box-shadow:0 4px 20px #00299112;transform:rotate(4deg) }
+.field-badge svg { width:19px;height:19px;color:var(--blue) }
+.field-badge>span { font-size:8px;color:#6f819b;line-height:1.6 }
+.field-badge b { color:var(--blue);font-weight:500 }
+.case-content { padding:26px 25px;display:flex;flex-direction:column;align-items:flex-start;min-height:267px }
+.case-category { font-size:8px;letter-spacing:.11em;color:var(--blue);font-weight:650 }
+.case h3 { font-size:19px;font-weight:650;line-height:1.4;margin-top:12px }
+.case p { color:var(--muted);font-size:12px;line-height:1.8;margin-top:13px;margin-bottom:22px }
+.case .text-link { font-size:11px;margin-top:auto }
+@media(max-width:1180px) {
+.container { width:calc(100% - 64px) }
+.case-content { padding:23px 20px }
+.case h3 { font-size:17px }
+}
+@media(max-width:960px) {
+.section { padding:85px 0 }
+.section-heading { gap:45px }
+.section-heading>p, .section-heading>div:last-child>p { max-width:275px;font-size:12px }
+.case-grid { gap:15px }
+.case-art { height:205px }
+.case h3 { font-size:15px }
+.case p { font-size:11px }
+.case-content { padding:22px 17px;min-height:270px }
+.workflow-node { font-size:7px;gap:6px;padding:11px }
+.workflow-node svg { width:14px;height:14px }
+.field-badge { right:8px;bottom:22px;padding:8px }
+.field-badge span { font-size:6px }
+.phone { width:140px;margin-left:-30px }
+.mini-stats b { font-size:18px }
+.mock-window { padding:12px }
+.mock-title { font-size:5px }
+.mini-bars { gap:5px }
+}
+@media(max-width:720px) {
+.container { width:calc(100% - 40px) }
+.section { padding:66px 0 }
+.section-heading { display:block;margin-bottom:30px }
+.eyebrow { font-size:8px;margin-bottom:18px;letter-spacing:.12em }
+.section-heading .eyebrow { margin-bottom:18px }
+.section-heading>p, .section-heading>div:last-child>p { font-size:12px;max-width:450px;padding:0;margin-top:20px }
+.case-grid { grid-template-columns:1fr;gap:25px }
+.case-art { height:255px }
+.case-content { padding:25px;min-height:0 }
+.case h3 { font-size:21px;max-width:360px }
+.case p { font-size:12px;max-width:400px }
+.case .text-link { font-size:11px }
+.mock-window { width:80%;max-width:340px;padding:17px }
+.mock-title { font-size:7px }
+.mini-stats b { font-size:25px }
+.mini-stats small { font-size:8px }
+.mini-bars { height:80px;gap:9px }
+.mock-bottom { font-size:7px }
+.workflow-node { max-width:320px;width:73%;font-size:10px;padding:14px 16px;gap:12px }
+.workflow-node svg { width:19px;height:19px }
+.workflow-connector { height:19px }
+.phone { width:175px;padding:16px;margin-top:24px;margin-left:-30px }
+.phone-title { font-size:16px }
+.phone-title>span { font-size:9px }
+.phone>small { font-size:6px }
+.phone>b { font-size:11px }
+.phone-row { font-size:8px;padding:8px 0 }
+.phone-button { font-size:8px;padding:10px 8px }
+.field-badge { bottom:30px;right:calc(50% - 170px);padding:12px 15px;gap:10px }
+.field-badge svg { width:24px;height:24px }
+.field-badge span { font-size:9px }
+}
+@media(max-width:390px) {
+.container { width:calc(100% - 32px) }
+.case-content { padding:22px }
+.case h3 { font-size:19px }
+.field-badge { right:12px }
+}
+.applications .section-heading { margin-bottom:38px }
+.case-art { height:310px;background:var(--night) }
+.case-photo { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1s }
+.case:hover .case-photo { transform:scale(1.01) }
+.case-photo-shade { position:absolute;inset:0;background:linear-gradient(0deg,#06172fa6,#06172f20) }
+.art-operations .case-photo { object-position:60% center }
+.case-art .mock-window { position:absolute;bottom:-20px;right:12px;width:70%;transform:rotate(-5deg) translateY(20px);opacity:.92;transition:transform .8s }
+.case:hover .mock-window { transform:rotate(-2deg) translateY(0) }
+.art-workflow { gap:0 }
+.art-workflow .workflow-node { position:relative;z-index:1;width:80%;background:#ffffffed;border:1px solid #ffffff60;backdrop-filter:blur(10px) }
+.art-workflow .blue-node { background:#002991ef }
+.art-workflow .workflow-connector { z-index:1;border-color:#ffffffb0 }
+.art-field .phone { position:relative;z-index:1;margin-top:70px;width:145px;margin-left:65px;transform:rotate(8deg);transition:transform .8s }
+.case:hover .phone { transform:rotate(2deg) translateY(-15px) }
+.art-field .field-badge { z-index:2;right:auto;left:15px;bottom:30px }
+.case-content { min-height:270px }
+@media(max-width:720px) {
+.applications .section-heading { margin-bottom:30px }
+.case-art { height:310px }
+.case-art .mock-window { width:66%;max-width:260px;bottom:-22px;right:15px }
+.art-workflow .workflow-node { width:76%;max-width:340px }
+.art-field .phone { width:155px;margin-top:50px;margin-left:45px }
+.art-field .field-badge { left:23px;bottom:35px }
+.case-content { min-height:0 }
+}
+  dialog {
+    width: min(620px, calc(100% - 32px));
+    margin: auto;
+    border: 1px solid #dfe5ee;
+    padding: 30px;
+    border-radius: 12px;
+    color: #10213f;
+    background: white;
+    box-shadow: 0 30px 100px #00143d30;
+    max-height: 90dvh;
+    overflow-y: auto;
   }
+  dialog::backdrop {
+    background: #071b4199;
+    backdrop-filter: blur(5px);
+  }
+  .dialog-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .dialog-eyebrow {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    color: var(--blue, #002991);
+  }
+  .dialog-top button {
+    border: 1px solid #dfe5ee;
+    border-radius: 50%;
+    background: white;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+  .dialog-top button svg {
+    width: 15px;
+    height: 15px;
+  }
+  .scenario-title {
+    font-size: 34px;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+  }
+  .scenario-detail > p {
+    font-size: 13px;
+    line-height: 1.85;
+    color: #627087;
+    margin-top: 20px;
+  }
+  .scenario-detail h3 {
+    font-family: 'Montserrat Variable', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 25px;
+  }
+  .scenario-detail ul {
+    padding-left: 18px;
+    list-style: disc;
+    font-size: 12px;
+    color: #627087;
+    line-height: 1.9;
+    margin-top: 8px;
+  }
+  .scenario-detail li {
+    margin-bottom: 8px;
+  }
+  .scenario-detail .scope-note {
+    background: #edf3fc;
+    padding: 14px;
+    font-size: 10px;
+    line-height: 1.85;
+    color: #627087;
+    border-left: 2px solid #002991;
+    border-radius: 3px;
+    margin: 0 0 24px;
+  }
+  .dialog-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 23px;
+    background: #002991;
+    color: #fff;
+    padding: 16px 22px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 550;
+    line-height: 1.4;
+    transition: background 0.2s;
+  }
+  .dialog-cta:hover {
+    background: #1749bd;
+  }
+  .dialog-cta svg {
+    width: 17px;
+    height: 17px;
+  }
+  @media (max-width: 720px) {
+    dialog {
+      padding: 23px;
+    }
+    .dialog-top {
+      margin-bottom: 20px;
+    }
+    .scenario-title {
+      font-size: 29px;
+    }
+    .dialog-cta {
+      width: 100%;
+      font-size: 10px;
+      gap: 12px;
+    }
+  }
+
+
+.case-content { flex: 1; }
+.case { display: flex; flex-direction: column; }
+.case-art { flex-shrink: 0; }
+.scenario-detail ul { margin-top: 8px; }
+.scenario-detail .scope-note { margin-top: 20px; }
+@media (max-width: 720px) {
+  .applications-block { --nav-h: 70px; }
+  .applications { padding: 65px 0; }
+  h2 { font-size: 34px; }
+}
+@media (max-width: 390px) {
+  h2 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-photo, .mock-window, .phone, .text-link svg { transition: none; }
+  .case:hover .case-photo { transform: scale(1.08); }
+  .case:hover .mock-window { transform: rotate(-5deg) translateY(20px); }
+  .case:hover .phone { transform: rotate(8deg); }
+}
 </style>
 
 <script>
-  import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  const section = document.querySelector<HTMLElement>('#benefits');
 
-  gsap.registerPlugin(ScrollTrigger);
+  if (section) {
+    const dialog = section.querySelector<HTMLDialogElement>('#applications-dialog')!;
+    const details = [...dialog.querySelectorAll<HTMLElement>('[data-case-detail]')];
+    const contact = dialog.querySelector<HTMLAnchorElement>('[data-scenario-contact]')!;
+    let lastTrigger: HTMLButtonElement | null = null;
+    let previousOverflow = '';
 
-  const benefitsSection = document.getElementById('benefits');
-  const cards = document.querySelectorAll('.benefit-card');
-  const totalCards = cards.length;
+    section.querySelectorAll<HTMLButtonElement>('[data-case]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const selected = details.find((detail) => detail.dataset.caseDetail === button.dataset.case);
+        if (!selected) return;
 
-  if (benefitsSection && totalCards > 0) {
-    const CARD_GAP = 8; // px de espacio entre la card de atrás y la que sube
+        details.forEach((detail) => { detail.hidden = detail !== selected; });
+        dialog.setAttribute('aria-labelledby', `scenario-title-${button.dataset.case}`);
+        contact.href = selected.dataset.contact!;
+        lastTrigger = button;
+        previousOverflow = document.body.style.overflow;
+        dialog.showModal();
+        dialog.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+      });
+    });
 
-    cards.forEach((card, i) => {
-      const el = card as HTMLElement;
-      if (i === 0) {
-        gsap.set(el, { yPercent: 0, y: 0, maxWidth: '1200px', zIndex: 1, visibility: 'visible' });
-      } else {
-        // Fuera de pantalla: 100vh desde la posición del contenedor
-        gsap.set(el, { y: window.innerHeight, maxWidth: '1200px', zIndex: 0, visibility: 'hidden' });
+    dialog.querySelector('[data-close-scenario]')!.addEventListener('click', () => dialog.close());
+    contact.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      document.body.style.overflow = previousOverflow;
+      lastTrigger?.focus({ preventScroll: true });
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
+        dialog.close();
       }
     });
 
-    const transitionCount = totalCards - 1;
-
-    ScrollTrigger.create({
-      trigger: benefitsSection,
-      start: 'top top',
-      end: 'bottom bottom',
-      scrub: 0.5,
-      onUpdate: (self) => {
-        const progress = self.progress;
-        const segmentSize = 1 / transitionCount;
-        const viewportH = window.innerHeight;
-
-        cards.forEach((card, i) => {
-          const el = card as HTMLElement;
-
-          if (i === 0) {
-            // Primera card siempre arriba, se encoge cuando la siguiente sube
-            const shrinkEnd = segmentSize * 0.8;
-            const shrinkProgress = Math.max(0, Math.min(1, progress / shrinkEnd));
-            const maxWidth = 1200 - shrinkProgress * 150;
-            gsap.set(el, {
-              y: 0,
-              maxWidth: `${maxWidth}px`,
-              zIndex: 1,
-              visibility: 'visible',
-            });
-          } else {
-            const transStart = (i - 1) * segmentSize;
-            const enterDuration = segmentSize * 0.8;
-            const enterProgress = Math.max(0, Math.min(1, (progress - transStart) / enterDuration));
-
-            if (enterProgress <= 0) {
-              // Oculta fuera de pantalla abajo
-              gsap.set(el, { y: viewportH, maxWidth: '1200px', zIndex: 0, visibility: 'hidden' });
-            } else {
-              // Entra desde la parte inferior del viewport hasta su posición (con gap)
-              const targetY = CARD_GAP;
-              const startY = viewportH;
-              const currentY = startY - enterProgress * (startY - targetY);
-
-              gsap.set(el, {
-                y: currentY,
-                maxWidth: '1200px',
-                zIndex: i + 1,
-                visibility: 'visible',
-              });
-
-              // Encoger la card anterior
-              const prevEl = cards[i - 1] as HTMLElement;
-              const prevShrink = Math.max(0, Math.min(1, enterProgress));
-              const prevMaxWidth = 1200 - prevShrink * 150;
-              gsap.set(prevEl, {
-                maxWidth: `${prevMaxWidth}px`,
-                zIndex: i,
-              });
-            }
-
-            // Si ya está en posición y hay siguiente card, encogerse
-            if (i < totalCards - 1 && enterProgress >= 1) {
-              const nextTransStart = i * segmentSize;
-              const nextEnterDuration = segmentSize * 0.8;
-              const nextEnterProgress = Math.max(0, Math.min(1, (progress - nextTransStart) / nextEnterDuration));
-              const shrinkMaxWidth = 1200 - nextEnterProgress * 150;
-              gsap.set(el, {
-                y: CARD_GAP,
-                maxWidth: `${shrinkMaxWidth}px`,
-                zIndex: i + 1,
-                visibility: 'visible',
-              });
-            }
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    if (motion.matches) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          if (motion.matches) {
+            entry.target.animate(
+              [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'translateY(0)' }],
+              { duration: 700, easing: 'ease-out' },
+            );
           }
+          observer.unobserve(entry.target);
         });
-      },
-    });
+      }, { threshold: 0.12 });
+      section.querySelectorAll('.case').forEach((card) => observer.observe(card));
+    }
   }
 </script>

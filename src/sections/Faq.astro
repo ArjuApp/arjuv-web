@@ -1,0 +1,219 @@
+---
+const questions = [
+  {
+    question: '¿Puedo empezar con una necesidad pequeña?',
+    answer: 'Sí. Podemos plantear una primera etapa acotada, como digitalizar un flujo, conectar una fuente de datos o construir un tablero. El alcance se define después de entender tu necesidad.',
+  },
+  {
+    question: '¿Se pueden integrar mis sistemas y equipos actuales?',
+    answer: 'Primero se evalúan sus interfaces, acceso a los datos, protocolos y documentación. Con esa información se determina la viabilidad, los componentes necesarios y las limitaciones de integración.',
+  },
+  {
+    question: '¿Cómo se definen el costo y el tiempo del proyecto?',
+    answer: 'Dependen del alcance, las integraciones, los datos disponibles y las condiciones de implementación. La propuesta debe detallar entregables, etapas, responsabilidades y criterios de aceptación.',
+  },
+  {
+    question: '¿Qué sucede después de la implementación?',
+    answer: 'El acompañamiento, el mantenimiento y los tiempos de atención se acuerdan según el proyecto. También se pueden definir mejoras posteriores a partir del uso real de la solución.',
+  },
+  {
+    question: '¿Necesito inteligencia artificial para mi solución?',
+    answer: 'Depende del problema. Se evalúa si la IA aporta valor frente a otras opciones, considerando la calidad de los datos, el costo y la necesidad de revisión humana.',
+  },
+];
+---
+
+<section id="faq" class="faq" aria-labelledby="faq-title">
+  <div class="faq-grid">
+    <div class="faq-copy">
+      <div class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> PREGUNTAS FRECUENTES</div>
+      <h2 id="faq-title">Empecemos<br /><span>con claridad.</span></h2>
+      <p>Estas son algunas preguntas que pueden aparecer antes de iniciar un proyecto.</p>
+      <a href="mailto:contacto@arjuv.com" class="text-link">
+        Hacer otra pregunta
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+      </a>
+    </div>
+
+    <div class="faq-list">
+      {questions.map(({ question, answer }, index) => (
+        <details open={index === 0}>
+          <summary>{question}<span aria-hidden="true">+</span></summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    padding: 95px 0;
+    background: #fafbf9;
+    color: #10213f;
+    scroll-margin-top: 84px;
+  }
+  .faq-grid {
+    width: min(1240px, calc(100% - 96px));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 130px;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 24px;
+    color: #002991;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    line-height: 1.5;
+  }
+  .tiny-square {
+    width: 6px;
+    height: 6px;
+    background: #002991;
+    flex-shrink: 0;
+  }
+  h2 {
+    font-family: 'Montserrat Variable', sans-serif;
+    font-size: 39px;
+    font-weight: 750;
+    line-height: 1.16;
+    letter-spacing: -0.04em;
+  }
+  h2 span {
+    color: #002991;
+  }
+  .faq-copy > p {
+    max-width: 260px;
+    margin-top: 22px;
+    color: #627087;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 23px;
+    color: #002991;
+    font-size: 11px;
+    font-weight: 650;
+  }
+  .text-link svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .text-link:hover svg {
+    transform: translate(2px, -2px);
+  }
+  details {
+    border-bottom: 1px solid #dfe5ee;
+  }
+  details:first-child {
+    border-top: 1px solid #dfe5ee;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    list-style: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.65;
+    -webkit-tap-highlight-color: transparent;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary > span {
+    color: #002991;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  details[open] summary > span {
+    transform: rotate(45deg);
+  }
+  details > p {
+    padding: 0 25px 22px 0;
+    color: #627087;
+    font-size: 12px;
+    line-height: 1.9;
+  }
+  summary:focus-visible, a:focus-visible {
+    outline: 3px solid #5797ff;
+    outline-offset: 5px;
+  }
+  @media (max-width: 1180px) {
+    .faq-grid {
+      width: calc(100% - 64px);
+      gap: 80px;
+    }
+  }
+  @media (max-width: 960px) {
+    .faq-grid {
+      gap: 60px;
+    }
+    h2 {
+      font-size: 37px;
+    }
+    summary {
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 720px) {
+    .faq {
+      padding: 65px 0;
+      scroll-margin-top: 70px;
+    }
+    .faq-grid {
+      width: calc(100% - 40px);
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .eyebrow {
+      font-size: 8px;
+      margin-bottom: 18px;
+      letter-spacing: 0.12em;
+    }
+    h2 {
+      font-size: 35px;
+    }
+    .faq-copy > p {
+      max-width: 440px;
+      margin-top: 18px;
+    }
+    .text-link {
+      margin-top: 18px;
+    }
+  }
+  @media (max-width: 390px) {
+    .faq-grid {
+      width: calc(100% - 32px);
+    }
+    h2 {
+      font-size: 30px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .text-link svg, summary > span {
+      transition: none;
+    }
+  }
+</style>
