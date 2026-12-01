@@ -1,5 +1,5 @@
 ---
-import industryImage from '../assets/process-industry.webp';
+import industryImage from '../assets/process-industry.png';
 import automationImage from '../assets/solution-automation.webp';
 import teamImage from '../assets/process-team.webp';
 
@@ -215,7 +215,7 @@ const scenarios = [
     </button>
   </div>
   {scenarios.map((scenario, index) => (
-    <div class="scenario-detail" data-case-detail={scenario.key} data-contact={`mailto:contacto@arjuv.com?subject=${encodeURIComponent(scenario.interest)}`} hidden={index !== 0}>
+    <div class="scenario-detail" data-case-detail={scenario.key} data-interest={scenario.interest} hidden={index !== 0}>
       <h2 class="scenario-title" id={`scenario-title-${scenario.key}`}>{scenario.title}</h2>
       <p>{scenario.intro}</p>
       <h3>Del reto a la solución</h3>
@@ -223,7 +223,7 @@ const scenarios = [
       <p class="scope-note">{scenario.scope}</p>
     </div>
   ))}
-  <a class="dialog-cta" data-scenario-contact href="mailto:contacto@arjuv.com?subject=Software%20a%20la%20medida">
+  <a class="dialog-cta" data-scenario-contact href="#contacto" data-contact-interest="Software a la medida">
     Conversemos sobre esta solución
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
   </a>
@@ -550,6 +550,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #5797ff; outline-offs
     const contact = dialog.querySelector<HTMLAnchorElement>('[data-scenario-contact]')!;
     let lastTrigger: HTMLButtonElement | null = null;
     let previousOverflow = '';
+    let returnFocus = true;
 
     section.querySelectorAll<HTMLButtonElement>('[data-case]').forEach((button) => {
       button.addEventListener('click', () => {
@@ -558,8 +559,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid #5797ff; outline-offs
 
         details.forEach((detail) => { detail.hidden = detail !== selected; });
         dialog.setAttribute('aria-labelledby', `scenario-title-${button.dataset.case}`);
-        contact.href = selected.dataset.contact!;
+        contact.dataset.contactInterest = selected.dataset.interest;
         lastTrigger = button;
+        returnFocus = true;
         previousOverflow = document.body.style.overflow;
         dialog.showModal();
         dialog.scrollTop = 0;
@@ -568,10 +570,14 @@ button:focus-visible, a:focus-visible { outline: 3px solid #5797ff; outline-offs
     });
 
     dialog.querySelector('[data-close-scenario]')!.addEventListener('click', () => dialog.close());
-    contact.addEventListener('click', () => dialog.close());
+    contact.addEventListener('click', () => {
+      returnFocus = false;
+      dialog.close();
+    });
     dialog.addEventListener('close', () => {
       document.body.style.overflow = previousOverflow;
-      lastTrigger?.focus({ preventScroll: true });
+      if (returnFocus) lastTrigger?.focus({ preventScroll: true });
+      else document.getElementById('contacto')?.focus({ preventScroll: true });
     });
     dialog.addEventListener('click', (event) => {
       if (event.target !== dialog) return;

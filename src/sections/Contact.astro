@@ -1,0 +1,472 @@
+---
+import Logo from '../components/Logo.astro';
+
+const interests = [
+  'Software a la medida',
+  'Infraestructuras, Cloud y DevOps',
+  'Automatización de procesos',
+  'Analítica y datos',
+  'Instrumentación y monitoreo',
+  'Integración y soluciones IT',
+  'Inteligencia artificial aplicada',
+  'Necesito orientación',
+];
+---
+
+<section id="contacto" class="contact" aria-labelledby="contact-title" tabindex="-1">
+  <div class="contact-grid">
+    <div class="contact-copy">
+      <div class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> CONSTRUYAMOS LO QUE SIGUE</div>
+      <h2 id="contact-title">Hagamos que<br />tu operación<br /><span>avance.</span></h2>
+      <p>Cuéntanos qué quieres desarrollar, conectar o mejorar. Encontraremos un punto de partida para tu proyecto.</p>
+      <a class="email-link" href="mailto:contacto@arjuv.com">
+        contacto@arjuv.com
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+      </a>
+      <div class="contact-signature">
+        <div aria-hidden="true"><Logo class="contact-mark" color="#ffffff" /></div>
+        <span>Creando mejores experiencias.<br /><b>Conectando nuevas posibilidades.</b></span>
+      </div>
+    </div>
+
+    <form class="contact-form" id="project-form" action="mailto:contacto@arjuv.com" method="post" enctype="text/plain" aria-labelledby="contact-form-title">
+      <h3 id="contact-form-title">Hablemos de tu proyecto</h3>
+      <p>Comparte lo esencial para empezar.</p>
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Tu nombre <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" autocomplete="name" required placeholder="Nombre y apellido" maxlength="100" />
+        </div>
+        <div class="field">
+          <label for="company">Empresa</label>
+          <input id="company" name="company" autocomplete="organization" placeholder="Nombre de tu empresa" maxlength="150" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="email">Correo de contacto <span aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" required placeholder="tu@empresa.com" maxlength="180" />
+      </div>
+      <div class="field">
+        <label for="interest">¿Qué necesitas mejorar? <span aria-hidden="true">*</span></label>
+        <select id="interest" name="interest" required>
+          <option value="">Selecciona una solución</option>
+          {interests.map((interest) => <option value={interest}>{interest}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">Cuéntanos sobre tu reto <span aria-hidden="true">*</span></label>
+        <textarea id="message" name="message" rows="3" required placeholder="¿Qué proceso, sistema o idea te gustaría mejorar?" maxlength="3000"></textarea>
+      </div>
+      <button class="button" type="submit" aria-describedby="contact-form-note">
+        Preparar mi consulta
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+      </button>
+      <p class="form-note" id="contact-form-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m2 6 10 7L22 6" /></svg>
+        Se abrirá tu aplicación de correo con la consulta lista para revisar y enviar.
+      </p>
+      <p class="form-feedback" id="form-feedback" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding: 95px 0;
+    background: #002991;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    scroll-margin-top: 84px;
+  }
+  .contact::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    bottom: -350px;
+    left: -150px;
+    border: 1px solid #ffffff15;
+    border-radius: 50%;
+    box-shadow: 0 0 0 75px #ffffff03, 0 0 0 150px #ffffff03;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .contact::after {
+    content: '';
+    position: absolute;
+    width: 60%;
+    height: 150%;
+    top: -20%;
+    left: -30%;
+    border: 1px solid #ffffff1c;
+    border-radius: 50%;
+    box-shadow: 0 0 0 65px #ffffff03, 0 0 0 130px #ffffff03;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .contact-grid {
+    width: min(1240px, calc(100% - 96px));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 105px;
+    align-items: center;
+  }
+  .contact-copy, .contact-form {
+    min-width: 0;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 24px;
+    color: #a6c2ff;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    line-height: 1.5;
+  }
+  .tiny-square {
+    width: 6px;
+    height: 6px;
+    background: #65dec8;
+    flex-shrink: 0;
+  }
+  h2, h3 {
+    font-family: 'Montserrat Variable', sans-serif;
+    font-weight: 750;
+  }
+  h2 {
+    font-size: 65px;
+    line-height: 1.04;
+    letter-spacing: -0.052em;
+  }
+  h2 span {
+    color: #a7c1ff;
+  }
+  .contact-copy > p {
+    max-width: 350px;
+    margin-top: 24px;
+    color: #b4c7f2;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .email-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 17px;
+    margin-top: 27px;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .email-link svg {
+    width: 17px;
+    height: 17px;
+    transition: transform 0.2s;
+  }
+  .email-link:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .contact-signature {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 45px;
+  }
+  .contact-signature :global(.contact-mark) {
+    width: 43px;
+    height: 43px;
+    opacity: 0.8;
+  }
+  .contact-signature > span {
+    color: #c3d3f6;
+    font-size: 9px;
+    line-height: 1.9;
+  }
+  .contact-signature b {
+    color: #88a8f0;
+    font-weight: 400;
+  }
+  .contact-form {
+    padding: 34px;
+    border-radius: 9px;
+    background: white;
+    color: #10213f;
+    box-shadow: 0 16px 55px #001c6720;
+  }
+  .contact-form h3 {
+    font-size: 22px;
+    line-height: 1.35;
+    letter-spacing: -0.035em;
+  }
+  .contact-form > p:first-of-type {
+    margin: 7px 0 23px;
+    color: #7b89a0;
+    font-size: 11px;
+    line-height: 1.65;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 14px;
+    min-width: 0;
+  }
+  .field label {
+    color: #3d4d68;
+    font-size: 10px;
+    font-weight: 550;
+    line-height: 1.65;
+  }
+  .field label span {
+    color: #002991;
+  }
+  input, select, textarea, button {
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  input, textarea, select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #dce3ee;
+    border-radius: 4px;
+    background: #fafbfd;
+    color: #233750;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 81px;
+    max-height: 250px;
+  }
+  input::placeholder, textarea::placeholder {
+    color: #98a4b7;
+  }
+  select:invalid {
+    color: #8b9ab0;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid #1252ed;
+    outline-offset: 1px;
+  }
+  button:focus-visible, a:focus-visible {
+    outline: 3px solid #5797ff;
+    outline-offset: 5px;
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 23px;
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px 17px;
+    border: 1px solid #002991;
+    border-radius: 6px;
+    background: #002991;
+    color: white;
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .button svg {
+    width: 17px;
+    height: 17px;
+  }
+  .button:hover {
+    background: #1749bd;
+    transform: translateY(-2px);
+  }
+  .form-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 13px;
+    color: #8794a8;
+    font-size: 8px;
+    line-height: 1.7;
+  }
+  .form-note svg {
+    width: 12px;
+    height: 12px;
+    margin-top: 2px;
+  }
+  .form-feedback {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 4px;
+    background: #ecf3ff;
+    color: #315e9b;
+    font-size: 10px;
+    line-height: 1.7;
+  }
+  .form-feedback :global(a) {
+    text-decoration: underline;
+  }
+  @media (max-width: 1180px) {
+    .contact-grid {
+      width: calc(100% - 64px);
+      gap: 65px;
+    }
+  }
+  @media (max-width: 1050px) {
+    h2 {
+      font-size: 55px;
+    }
+  }
+  @media (max-width: 960px) {
+    .contact-grid {
+      gap: 40px;
+    }
+    .contact-form {
+      padding: 27px 22px;
+    }
+    .contact-form h3 {
+      font-size: 19px;
+    }
+    .contact-copy > p {
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 720px) {
+    .contact {
+      padding: 65px 0;
+      scroll-margin-top: 70px;
+    }
+    .contact::after {
+      width: 110%;
+      left: -70%;
+    }
+    .contact-grid {
+      width: calc(100% - 40px);
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .eyebrow {
+      margin-bottom: 18px;
+      letter-spacing: 0.12em;
+    }
+    h2 {
+      font-size: 57px;
+    }
+    .contact-copy > p {
+      max-width: 450px;
+      font-size: 13px;
+    }
+    .email-link {
+      margin-top: 22px;
+      font-size: 14px;
+    }
+    .contact-signature {
+      display: none;
+    }
+    .contact-form {
+      max-width: 550px;
+      width: 100%;
+      justify-self: center;
+      padding: 26px;
+    }
+    .contact-form h3 {
+      font-size: 23px;
+    }
+    .contact-form > p:first-of-type {
+      font-size: 12px;
+    }
+    .field label {
+      font-size: 11px;
+    }
+    input, textarea, select {
+      padding: 12px;
+      font-size: 12px;
+    }
+    .form-note {
+      font-size: 9px;
+    }
+    .button {
+      padding: 15px 17px;
+    }
+  }
+  @media (max-width: 390px) {
+    .contact-grid {
+      width: calc(100% - 32px);
+    }
+    h2 {
+      font-size: 48px;
+    }
+    .contact-form {
+      padding: 22px;
+    }
+    .form-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .email-link svg, .button {
+      transition: none;
+    }
+    .email-link:hover svg, .button:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#project-form');
+  const feedback = document.querySelector<HTMLParagraphElement>('#form-feedback');
+
+  if (form && feedback) {
+    const interest = form.querySelector<HTMLSelectElement>('#interest')!;
+
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>('a[href="#contacto"][data-contact-interest]');
+      const value = link?.dataset.contactInterest;
+      if (value && [...interest.options].some((option) => option.value === value)) {
+        interest.value = value;
+        interest.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const subject = `Consulta de proyecto | ${data.get('interest')}`;
+      const body = `Hola, equipo ARJUV:\n\nMe gustaría conversar sobre ${data.get('interest')}.\n\nNombre: ${data.get('name')}\nEmpresa: ${data.get('company') || 'No indicada'}\nCorreo de contacto: ${data.get('email')}\n\nMi reto:\n${data.get('message')}\n\nGracias.`;
+      const href = `mailto:contacto@arjuv.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = 'abrir el correo preparado';
+      feedback.replaceChildren(
+        document.createTextNode('Tu consulta está lista. Revísala y envíala desde tu aplicación de correo. Si no se abrió, '),
+        link,
+        document.createTextNode('. También puedes escribir a contacto@arjuv.com.'),
+      );
+      feedback.hidden = false;
+      window.location.href = href;
+    });
+  }
+</script>

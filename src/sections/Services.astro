@@ -159,7 +159,7 @@ const total = String(services.length).padStart(2, '0');
 
     <div class="service-scene-footer">
       <span>UNA VISIÓN INTEGRAL. MÚLTIPLES POSIBILIDADES.</span>
-      <a href="#process" class="text-link">
+      <a href="#contacto" class="text-link" data-contact-interest="Necesito orientación">
         Encontrar mi punto de partida
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
       </a>
@@ -167,7 +167,7 @@ const total = String(services.length).padStart(2, '0');
   </div>
 </section>
 
-<dialog id="detail-dialog" aria-labelledby="dialog-title">
+<dialog id="detail-dialog" aria-labelledby="service-detail-title-0">
   <div class="dialog-top">
     <span class="dialog-eyebrow"><span class="tiny-square"></span> SOLUCIÓN ARJUV</span>
     <button type="button" id="close-dialog" aria-label="Cerrar detalle">
@@ -176,8 +176,8 @@ const total = String(services.length).padStart(2, '0');
   </div>
   <div id="dialog-content">
     {services.map((service, i) => (
-      <div class="detail" data-detail-content={i} hidden>
-        <h2 class="detail-title">{service.title}</h2>
+      <div class="detail" data-detail-content={i} data-contact-interest={service.title} hidden>
+        <h2 class="detail-title" id={`service-detail-title-${i}`}>{service.title}</h2>
         <p>{service.intro}</p>
         <h3>Posibles aplicaciones</h3>
         <ul>
@@ -187,7 +187,7 @@ const total = String(services.length).padStart(2, '0');
       </div>
     ))}
   </div>
-  <a class="dialog-cta" id="dialog-cta" href="#process">
+  <a class="dialog-cta" id="dialog-cta" href="#contacto" data-contact-interest={services[0].title}>
     Conversemos sobre esta solución
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
   </a>
@@ -196,6 +196,7 @@ const total = String(services.length).padStart(2, '0');
 <style>
   .solutions-cinema {
     --nav-h: 84px;
+    scroll-margin-top: var(--nav-h);
     --blue: #002991;
     --night: #06172f;
     height: calc(var(--count, 6) * 65svh);
@@ -781,6 +782,7 @@ const total = String(services.length).padStart(2, '0');
     const count = panels.length;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let current = 0;
+    let manualSelection = false;
     let trigger: ScrollTrigger | undefined;
 
     // Estado inicial de los elementos animados por GSAP
@@ -826,11 +828,14 @@ const total = String(services.length).padStart(2, '0');
         start: () => `top top+=${parseFloat(getComputedStyle(section).getPropertyValue('--nav-h'))}`,
         invalidateOnRefresh: true,
         end: 'bottom bottom',
-        onUpdate: (self) => activate(Math.min(count - 1, Math.floor(self.progress * count))),
+        onUpdate: (self) => {
+          if (!manualSelection) activate(Math.min(count - 1, Math.floor(self.progress * count)));
+        },
       });
     }
 
     function select(index: number, focus = false) {
+      manualSelection = true;
       if (focus) buttons[index].focus({ preventScroll: true });
       if (!trigger) {
         activate(index);
@@ -840,6 +845,16 @@ const total = String(services.length).padStart(2, '0');
       window.scrollTo({ top: target, behavior: 'instant' });
       activate(index);
     }
+
+    // Conserva la elección durante los saltos de navegación y los cambios de layout.
+    const resumeScrollSelection = () => { manualSelection = false; };
+    window.addEventListener('wheel', resumeScrollSelection, { passive: true });
+    window.addEventListener('touchmove', resumeScrollSelection, { passive: true });
+    document.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented) return;
+      if (event.target instanceof Element && event.target.closest('input, select, textarea, [contenteditable]')) return;
+      if (['PageDown', 'PageUp', 'Home', 'End', 'ArrowDown', 'ArrowUp', ' '].includes(event.key)) resumeScrollSelection();
+    });
 
     buttons.forEach((button, i) => {
       button.addEventListener('click', () => select(i));
@@ -860,13 +875,18 @@ const total = String(services.length).padStart(2, '0');
   const dialog = document.querySelector<HTMLDialogElement>('#detail-dialog');
   if (dialog) {
     const contents = [...dialog.querySelectorAll<HTMLElement>('[data-detail-content]')];
+    const contact = dialog.querySelector<HTMLAnchorElement>('#dialog-cta')!;
     let lastTrigger: HTMLElement | null = null;
+    let returnFocus = true;
 
     section.querySelectorAll<HTMLButtonElement>('.service-more').forEach((btn) => {
       btn.addEventListener('click', () => {
         const index = Number(btn.dataset.detail);
         lastTrigger = btn;
+        returnFocus = true;
         contents.forEach((el, i) => (el.hidden = i !== index));
+        dialog.setAttribute('aria-labelledby', `service-detail-title-${index}`);
+        contact.dataset.contactInterest = contents[index].dataset.contactInterest;
         dialog.scrollTop = 0;
         dialog.showModal();
         document.body.style.overflow = 'hidden';
@@ -876,10 +896,14 @@ const total = String(services.length).padStart(2, '0');
 
     dialog.addEventListener('close', () => {
       document.body.style.overflow = '';
-      lastTrigger?.focus({ preventScroll: true });
+      if (returnFocus) lastTrigger?.focus({ preventScroll: true });
+      else document.getElementById('contacto')?.focus({ preventScroll: true });
     });
     dialog.querySelector('#close-dialog')?.addEventListener('click', () => dialog.close());
-    dialog.querySelector('#dialog-cta')?.addEventListener('click', () => dialog.close());
+    contact.addEventListener('click', () => {
+      returnFocus = false;
+      dialog.close();
+    });
     dialog.addEventListener('click', (e) => {
       if (e.target !== dialog) return;
       const r = dialog.getBoundingClientRect();
