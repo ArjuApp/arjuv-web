@@ -1,233 +1,603 @@
 ---
+import industryImage from '../assets/process-industry.png';
+import teamImage from '../assets/process-team.webp';
 
-import LittleTitle from '../components/LittleTitle.astro';
-
-const steps = [
-  {
-    number: '01',
-    title: 'Descubrimos',
-    description: 'Entendemos tu negocio, tus retos y a tus clientes.',
+// Métricas ilustrativas de observabilidad; no consultan servicios reales de AWS.
+const sensorData = {
+  requests: {
+    label: 'PETICIONES HTTP', value: '1.248', unit: 'req/min',
+    status: 'Tráfico estable', reference: 'UMBRAL DE TRÁFICO',
+    points: [120,113,118,100,106,91,103,81,92,74,85,95,72,80,65,83,74,94,68,81,69,82,68,75,64,72],
   },
-  {
-    number: '02',
-    title: 'Diseñamos',
-    description: 'Definimos la solución y la experiencia ideal.',
+  latency: {
+    label: 'LATENCIA P95 DE LA API', value: '142', unit: 'ms',
+    status: 'Respuesta estable', reference: 'OBJETIVO DE LATENCIA',
+    points: [101,104,98,93,103,106,97,88,102,100,94,96,91,99,104,95,90,97,102,92,96,98,89,95,91,94],
   },
-  {
-    number: '03',
-    title: 'Desarrollamos',
-    description: 'Construimos con calidad, seguridad y buenas prácticas.',
+  alerts: {
+    label: 'ALERTAS CLOUDWATCH', value: '0', unit: 'activas',
+    status: 'Sin incidentes', reference: 'UMBRAL DE ALERTA',
+    points: [130,130,130,130,130,85,130,130,130,130,130,130,95,130,130,130,130,130,130,130,130,130,130,130,130,130],
   },
-  {
-    number: '04',
-    title: 'Implementamos',
-    description: 'Ponemos la solución a trabajar en tu operación real.',
-  },
-  {
-    number: '05',
-    title: 'Evolucionamos',
-    description: 'Medimos, aprendemos y mejoramos de forma continua.',
-  },
-];
+};
+const initialMetric = sensorData.requests;
+const initialLine = initialMetric.points.map((y, i) => `${i === 0 ? 'M' : 'L'}${i * 20} ${y}`).join(' ');
 ---
 
-<section id="process" class="relative bg-white" style="height: 300vh;">
-  
-  <!-- Versión móvil: timeline vertical con animación scroll -->
-  <div class="md:hidden h-full">
-    <div id="process-pin-mobile" class="h-screen flex flex-col items-center justify-center px-6 sticky top-0">
-      <div class="text-center mb-10">
-        <LittleTitle title='¿Cómo Trabajamos?' className='' />
-        <h2 class="text-2xl font-bold text-primary max-w-3xl mx-auto leading-tight mt-6">
-          Un camino claro, de la idea al resultado.
+<div id="process" class="process-experience" data-sensors={JSON.stringify(sensorData)}>
+  <section class="industry signal-cinema" id="industria" aria-labelledby="industry-title">
+    <div class="signal-scene container">
+      <div class="signal-heading">
+        <div class="eyebrow light">
+          <span class="tiny-square" aria-hidden="true"></span> DE LA SEÑAL A LA DECISIÓN</div>
+        <h2 id="industry-title">Lo que ocurre en tu proceso.<br>
+          <span>La claridad para actuar.</span>
         </h2>
+        <p>Instrumentación, software y datos, conectados.</p>
       </div>
-
-      <div class="relative max-w-sm mx-auto w-full">
-        <!-- Línea vertical base (gris) -->
-        <div class="absolute top-0 bottom-0 left-[7px] w-[2px] bg-gray-200"></div>
-        <!-- Línea vertical de progreso -->
-        <div id="process-line-mobile" class="absolute top-0 left-[7px] w-[2px] bg-primary h-0 transition-none"></div>
-
-        <!-- Steps verticales -->
-        <div class="flex flex-col gap-8">
-          {steps.map((step, index) => (
-            <div class="process-step-mobile flex items-start gap-4 relative" data-index={index}>
-              <!-- Punto -->
-              <div class="process-dot-mobile w-4 h-4 rounded-full border-2 border-gray-300 bg-white flex items-center justify-center relative z-10 mt-1 shrink-0 transition-all duration-500">
-                <div class="w-1.5 h-1.5 rounded-full bg-gray-300 transition-all duration-500"></div>
-              </div>
-              <!-- Contenido -->
+      <div class="signal-layout">
+        <div class="signal-source">
+          <img src={industryImage.src} alt="Instrumentación de proceso en una escena industrial ilustrativa" loading="lazy" width={industryImage.width} height={industryImage.height}>
+          <div class="source-shade"></div>
+          <div class="sensor-marker" aria-hidden="true">
+            <span></span>
+            <i></i>
+          </div>
+          <div class="source-label">
+            <span>01 / ORIGEN</span>
+            <h3>Todo empieza<br>con una señal.</h3>
+            <small>Captura de variables e información de campo.</small>
+          </div>
+          <div class="source-reading">
+            <i></i> PT-001 <b>4.8 bar</b>
+            <span>DEMO</span>
+          </div>
+        </div>
+        <div class="signal-connection" aria-hidden="true">
+          <svg viewBox="0 0 100 300">
+            <path class="signal-route-bg" d="M0 150H25Q50 150 50 120V70Q50 45 75 45H100"/>
+            <path class="signal-route" pathLength="1" d="M0 150H25Q50 150 50 120V70Q50 45 75 45H100"/>
+            <circle cx="0" cy="150" r="4"/>
+            <circle cx="100" cy="45" r="4"/>
+          </svg>
+          <span>DATOS<br>EN MOVIMIENTO</span>
+        </div>
+        <div class="industrial-visual">
+          <div class="panel-header">
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12h4l3-9 6 18 3-9h4"/>
+              </svg> Monitor CloudWatch</span>
+            <span class="demo-pill dark">DEMO INTERACTIVA</span>
+          </div>
+          <div class="sensor-tabs" role="tablist" aria-label="Métricas de monitoreo en la nube">
+            <button type="button" role="tab" id="tab-requests" aria-selected="true" aria-controls="sensor-panel" data-sensor="requests">Peticiones</button>
+            <button type="button" role="tab" id="tab-latency" aria-selected="false" aria-controls="sensor-panel" data-sensor="latency" tabindex="-1">Latencia</button>
+            <button type="button" role="tab" id="tab-alerts" aria-selected="false" aria-controls="sensor-panel" data-sensor="alerts" tabindex="-1">Alertas</button>
+          </div>
+          <div id="sensor-panel" role="tabpanel" aria-labelledby="tab-requests" tabindex="0">
+            <div class="sensor-reading">
               <div>
-                <span class="text-xs text-gray-400 font-mono">{step.number}</span>
-                <h3 class="text-base font-bold text-gray-400 mb-1 transition-colors duration-500">{step.title}</h3>
-                <p class="text-sm text-gray-400 leading-relaxed transition-colors duration-500">{step.description}</p>
+                <small id="sensor-label">{initialMetric.label}</small>
+                <div>
+                  <strong id="sensor-value">{initialMetric.value}</strong>
+                  <span id="sensor-unit">{initialMetric.unit}</span>
+                </div>
               </div>
+              <span class="status-label">
+                <i></i><span id="sensor-status">{initialMetric.status}</span></span>
             </div>
-          ))}
+            <svg class="sensor-chart" viewBox="0 0 500 150" role="img" aria-label={`Tendencia simulada: ${initialMetric.label.toLowerCase()}`}>
+              <path d="M0 25H500 M0 75H500 M0 125H500" stroke="#ffffff12"/>
+              <path d="M0 55H500" stroke="#ffffff30" stroke-dasharray="4 6"/>
+              <text id="sensor-reference" stroke="none" x="498" y="45" text-anchor="end" fill="#8da4cc" font-size="9">{initialMetric.reference}</text>
+              <path id="sensor-area" stroke="none" d={`${initialLine}V150H0Z`} fill="#4edbc114"/>
+              <path id="sensor-line" d={initialLine} fill="none" stroke="#63e0cc" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+            <div class="sensor-scale">
+              <span>08:00</span>
+              <span>12:00</span>
+              <span>16:00</span>
+            </div>
+          </div>
+          <div class="signal-flow">
+            <div>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 18a5 5 0 1 1 .4-10A7 7 0 0 1 21 11a3.5 3.5 0 0 1-1 7H7Z"/>
+              </svg>
+              <span>Cloud</span>
+            </div>
+            <span class="flow-line"></span>
+            <div>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="2" width="6" height="6" rx="1"/>
+                <rect x="2" y="16" width="6" height="6" rx="1"/>
+                <rect x="16" y="16" width="6" height="6" rx="1"/>
+                <path d="M12 8v4M5 16v-4h14v4"/>
+              </svg>
+              <span>Métricas</span>
+            </div>
+            <span class="flow-line"></span>
+            <div>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
+              </svg>
+              <span>Alertas</span>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Versión desktop: timeline horizontal con animación scroll -->
-  <div class="hidden md:block h-full">
-    <div id="process-pin" class="h-screen flex flex-col items-center gap-12 justify-center px-6 sticky top-0">
-      <LittleTitle title='¿Cómo Trabajamos?' className='' />
-        
-      <!-- Título -->
-      <div class="text-center mb-20">
-        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-primary max-w-3xl mx-auto leading-tight">
-          Un camino claro, de la idea al resultado.
-        </h2>
-      </div>
-
-      <!-- Timeline -->
-      <div class="max-w-5xl w-full mx-auto relative">
-        <!-- Línea base (gris) -->
-        <div class="absolute top-[7px] left-0 right-0 h-[2px] bg-gray-200"></div>
-        <!-- Línea de progreso (primario) -->
-        <div id="process-line" class="absolute top-[7px] left-0 h-[2px] bg-primary w-0 transition-none"></div>
-
-        <!-- Steps -->
-        <div class="relative flex justify-between">
-          {steps.map((step, index) => (
-            <div class="process-step flex flex-col items-center text-center w-1/5" data-index={index}>
-              <!-- Punto sobre la línea -->
-              <div class="process-dot w-4 h-4 rounded-full border-2 border-gray-300 bg-white flex items-center justify-center mb-6 relative z-10 transition-all duration-500">
-                <div class="w-1.5 h-1.5 rounded-full bg-gray-300 transition-all duration-500"></div>
-              </div>
-              <!-- Número -->
-              <span class="text-xs text-gray-400 mb-1 font-mono">{step.number}</span>
-              <!-- Título -->
-              <h3 class="text-sm md:text-base font-bold text-gray-400 mb-2 transition-colors duration-500">
-                {step.title}
-              </h3>
-              <!-- Descripción -->
-              <p class="text-xs md:text-sm text-gray-400 max-w-[160px] leading-relaxed transition-colors duration-500">
-                {step.description}
-              </p>
-            </div>
-          ))}
+      <div class="signal-steps">
+        <div class="signal-step active" data-signal-step="0">
+          <span>01</span>
+          <b>Capturar</b>
+          <p>Señales y datos de tu operación.</p>
+        </div>
+        <div class="signal-step" data-signal-step="1">
+          <span>02</span>
+          <b>Conectar</b>
+          <p>Fuentes integradas con contexto.</p>
+        </div>
+        <div class="signal-step" data-signal-step="2">
+          <span>03</span>
+          <b>Visualizar</b>
+          <p>Históricos, tendencias e indicadores.</p>
+        </div>
+        <div class="signal-step" data-signal-step="3">
+          <span>04</span>
+          <b>Actuar</b>
+          <p>Alertas y decisiones oportunas.</p>
         </div>
       </div>
+      <div class="signal-caption">
+        <span>Datos simulados · Integraciones sujetas a evaluación técnica.</span>
+        <a href="mailto:contacto@arjuv.com?subject=Instrumentaci%C3%B3n%20y%20monitoreo">Hablemos de tu proceso <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M5 5h14v14"/>
+          </svg>
+        </a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+  <section class="process process-cinema" id="proceso" aria-labelledby="process-title">
+    <div class="container process-scene">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">
+            <span class="tiny-square" aria-hidden="true"></span> CÓMO TRABAJAMOS</div>
+          <h2 id="process-title">Un camino claro.<br>
+            <span>De tu reto a la operación.</span>
+          </h2>
+        </div>
+        <p>Cada etapa tiene un propósito: entender bien, construir con criterio y acompañar la puesta en marcha.</p>
+      </div>
+      <div class="process-showcase">
+        <div class="process-photo">
+          <img src={teamImage.src} alt="Personas colaborando con herramientas digitales, fotografía de la página original de ARJUV" loading="lazy" width={teamImage.width} height={teamImage.height}>
+          <div></div>
+          <span>UN EQUIPO. UN CAMINO COMPARTIDO.</span>
+        </div>
+        <div class="process-spotlight">
+          <span id="process-stage-number">01 / 05</span>
+          <h3 id="process-stage-title">Primero, entender<br>lo que necesitas.</h3>
+          <p id="process-stage-description">Revisamos tu proceso, tus sistemas y lo que necesitas mejorar antes de definir la solución.</p>
+          <div class="process-output">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 2H5v20h14V7l-5-5Zm0 0v5h5M8 12h8m-8 4h6"/>
+            </svg>
+            <span>ENTREGABLE DE LA ETAPA<b id="process-stage-output">Diagnóstico y oportunidades</b>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="process-grid">
+        <article data-headline="Primero, entender lo que necesitas." data-description="Revisamos tu proceso, tus sistemas y lo que necesitas mejorar antes de definir la solución." data-output="Diagnóstico y oportunidades">
+          <span class="step">01</span>
+          <h3>Entendemos</h3>
+          <p>Revisamos tu proceso, tus sistemas y lo que necesitas mejorar.</p>
+          <span class="deliverable">Diagnóstico y oportunidades</span>
+        </article>
+        <article data-headline="Una ruta clara para tu idea." data-description="Definimos el alcance, la experiencia y la arquitectura. Acordamos qué vamos a construir y cómo lo validaremos." data-output="Ruta y propuesta técnica">
+          <span class="step">02</span>
+          <h3>Diseñamos</h3>
+          <p>Definimos alcance, experiencia, arquitectura y criterios de aceptación.</p>
+          <span class="deliverable">Ruta y propuesta técnica</span>
+        </article>
+        <article data-headline="Construir. Revisar. Avanzar." data-description="Desarrollamos por etapas y validamos contigo. Cada entrega acerca la solución a su uso real." data-output="Entregas revisables">
+          <span class="step">03</span>
+          <h3>Construimos</h3>
+          <p>Desarrollamos por etapas con revisiones y validación de tu equipo.</p>
+          <span class="deliverable">Entregas revisables</span>
+        </article>
+        <article data-headline="La tecnología entra en operación." data-description="Probamos, desplegamos y acompañamos la adopción para que tu equipo pueda utilizar la solución." data-output="Puesta en marcha y formación">
+          <span class="step">04</span>
+          <h3>Implementamos</h3>
+          <p>Probamos, desplegamos y facilitamos la adopción en tu operación.</p>
+          <span class="deliverable">Puesta en marcha y formación</span>
+        </article>
+        <article data-headline="El siguiente avance empieza aquí." data-description="Evaluamos el uso y definimos el soporte y las mejoras que acompañarán la evolución de tu operación." data-output="Continuidad y evolución">
+          <span class="step">05</span>
+          <h3>Evolucionamos</h3>
+          <p>Evaluamos el uso y definimos soporte y siguientes mejoras.</p>
+          <span class="deliverable">Continuidad y evolución</span>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
 
 <style>
-  h2, h3 {
-    font-family: 'Montserrat Variable', sans-serif;
-  }
-
-  .process-step.active .process-dot,
-  .process-step-mobile.active .process-dot-mobile {
-    border-color: #002991;
-    box-shadow: 0 0 12px rgba(0, 41, 145, 0.35);
-  }
-
-  .process-step.active .process-dot div,
-  .process-step-mobile.active .process-dot-mobile div {
-    background-color: #002991;
-  }
-
-  .process-step.active h3,
-  .process-step-mobile.active h3 {
-    color: #111827;
-  }
-
-  .process-step.active p,
-  .process-step-mobile.active p {
-    color: #374151;
-  }
-
-  .process-step.completed .process-dot,
-  .process-step-mobile.completed .process-dot-mobile {
-    border-color: #002991;
-    background-color: #002991;
-  }
-
-  .process-step.completed .process-dot div,
-  .process-step-mobile.completed .process-dot-mobile div {
-    background-color: #ffffff;
-  }
-
-  .process-step.completed h3,
-  .process-step-mobile.completed h3 {
-    color: #374151;
-  }
-
-  .process-step.completed p,
-  .process-step-mobile.completed p {
-    color: #6b7280;
-  }
+.process-experience {
+  --blue: #002991;
+  --ink: #10213f;
+  --muted: #627087;
+  --mint: #65dec8;
+  --nav-h: 84px;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.process-experience, section { scroll-margin-top: var(--nav-h); }
+.container { width: min(1240px, calc(100% - 96px)); margin: 0 auto; }
+h2, h3 { font-family: 'Montserrat Variable', sans-serif; font-weight: 750; }
+h2 { font-size: 34px; line-height: 1.2; letter-spacing: -0.04em; }
+h2 span { color: var(--blue); }
+h3 { line-height: 1.3; letter-spacing: -0.025em; }
+svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.eyebrow { display: flex; align-items: center; gap: 11px; color: var(--blue); font-size: 9px; font-weight: 700; letter-spacing: 0.15em; line-height: 1.5; margin-bottom: 16px; }
+.tiny-square { width: 6px; height: 6px; background: var(--blue); flex-shrink: 0; }
+.eyebrow.light { color: #a6c2ff; }
+.light .tiny-square { background: var(--mint); }
+.industry { background: #06172f; color: white; padding: 65px 0 35px; }
+.signal-scene { --signal-progress: 1; }
+.signal-heading { display: grid; grid-template-columns: 1fr auto; gap: 0 30px; }
+.signal-heading .eyebrow { grid-column: 1 / -1; }
+.signal-heading h2 span { color: #9cbbf4; }
+.signal-heading > p { align-self: end; color: #a1b6d6; font-size: 11px; line-height: 1.8; padding-bottom: 5px; max-width: 280px; }
+.signal-layout { display: grid; grid-template-columns: 0.9fr 0.15fr 1.05fr; align-items: center; margin-top: 27px; }
+.signal-source { position: relative; height: 390px; overflow: hidden; border-radius: 10px; }
+.signal-source > img { height: 100%; width: 100%; object-fit: cover; object-position: 37% center; }
+.source-shade { position: absolute; inset: 0; background: linear-gradient(0deg, #06172ff2, #06172f00 80%); }
+.source-label { position: absolute; left: 25px; right: 20px; bottom: 24px; }
+.source-label > span { font-size: 8px; letter-spacing: 0.14em; color: #a4bee6; }
+.source-label h3 { font-size: 28px; line-height: 1.2; margin-top: 9px; }
+.source-label small { font-size: 10px; color: #b3c7e4; display: block; margin-top: 10px; line-height: 1.8; }
+.sensor-marker { width: 40px; height: 40px; position: absolute; top: 31%; left: 47%; border: 1px solid #65dec8aa; border-radius: 50%; box-shadow: 0 0 0 12px #65dec815; }
+.sensor-marker span { position: absolute; inset: 14px; background: var(--mint); border-radius: 50%; }
+.sensor-marker i { position: absolute; inset: -14px; border: 1px solid #65dec840; border-radius: 50%; }
+.source-reading { position: absolute; top: 20px; left: 20px; display: flex; align-items: center; gap: 9px; font-size: 9px; padding: 8px 11px; border: 1px solid #ffffff35; border-radius: 5px; background: #06172f70; backdrop-filter: blur(7px); }
+.source-reading i, .status-label i { width: 5px; height: 5px; background: var(--mint); border-radius: 50%; }
+.source-reading b { font-size: 12px; margin-left: 5px; font-weight: 500; }
+.source-reading > span { font-size: 7px; color: #b6cce9; }
+.signal-connection { align-self: stretch; position: relative; }
+.signal-connection > svg { width: 100%; height: 100%; overflow: visible; }
+.signal-route-bg { stroke: #243e63; stroke-width: 1.5; }
+.signal-route { stroke: var(--mint); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--signal-progress)); filter: drop-shadow(0 0 4px #65dec860); }
+.signal-connection circle { fill: var(--mint); stroke: none; }
+.signal-connection > span { position: absolute; top: 60%; left: 0; width: 100%; text-align: center; font-size: 6px; color: #9ab2d3; letter-spacing: 0.1em; }
+.industrial-visual { min-width: 0; border: 1px solid #42648f66; border-radius: 10px; background: #0c2347; padding: 20px 24px; box-shadow: 0 20px 60px #00000015; }
+.panel-header { display: flex; gap: 10px; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 1px solid #ffffff12; }
+.panel-header > span:first-child { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 500; }
+.panel-header svg { width: 17px; height: 17px; color: var(--mint); }
+.demo-pill { font-size: 6px; letter-spacing: 0.1em; border: 1px solid #ffffff25; padding: 3px 5px; border-radius: 3px; color: #b2c7e7; white-space: nowrap; }
+.sensor-tabs { display: flex; gap: 4px; margin-top: 14px; padding: 4px; background: #071b41; border-radius: 5px; }
+.sensor-tabs button { cursor: pointer; font: inherit; font-size: 10px; border: 0; background: transparent; color: #a9bfdf; padding: 8px 10px; border-radius: 3px; flex: 1; }
+.sensor-tabs button[aria-selected='true'] { background: #203f71; color: #eef4ff; }
+button:focus-visible, a:focus-visible, [tabindex='0']:focus-visible { outline: 2px solid #65dec8; outline-offset: 4px; }
+.sensor-reading { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; gap: 8px; }
+.sensor-reading small { display: block; font-size: 8px; line-height: 1.5; letter-spacing: 0.1em; color: #a5b9d7; }
+.sensor-reading strong { font-family: 'Montserrat Variable', sans-serif; font-size: 46px; font-weight: 500; letter-spacing: -0.055em; line-height: 1.2; }
+.sensor-reading > div > div { display: flex; align-items: baseline; gap: 8px; margin-top: 5px; }
+.sensor-reading > div > div > span { font-size: 22px; color: #a4bbdc; }
+.status-label { font-size: 8px; color: var(--mint); padding: 5px 8px; border: 1px solid #65dec82b; border-radius: 20px; display: flex; gap: 5px; align-items: center; white-space: nowrap; }
+.sensor-chart { display: block; width: 100%; height: auto; max-height: 110px; margin-top: 12px; }
+.sensor-scale { display: flex; justify-content: space-between; color: #9ab2d3; font-size: 8px; margin-top: 6px; }
+.signal-flow { display: flex; align-items: center; margin-top: 18px; padding-top: 15px; border-top: 1px solid #ffffff12; }
+.signal-flow > div { display: flex; gap: 8px; align-items: center; font-size: 9px; color: #b4c7e1; flex-shrink: 0; }
+.signal-flow svg { width: 16px; height: 16px; color: #7fa9f9; }
+.flow-line { flex: 1; margin: 0 9px; border-top: 1px dashed #5374a5; position: relative; }
+.flow-line::after { content: ''; position: absolute; right: 0; top: -2px; width: 4px; height: 4px; background: var(--mint); border-radius: 50%; }
+.signal-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; margin-top: 26px; }
+.signal-step { position: relative; padding-top: 12px; border-top: 1px solid #294366; color: #d3e0f4; }
+.signal-step::before { content: ''; position: absolute; top: -1px; left: 0; width: 100%; height: 1px; background: var(--mint); transform-origin: left; }
+.signal-step > span { font-size: 8px; margin-right: 12px; color: #9dbde7; }
+.signal-step > b { font-size: 13px; font-weight: 500; }
+.signal-step > p { font-size: 10px; margin-top: 6px; line-height: 1.7; color: #a5bbda; }
+.signal-caption { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 20px; margin-top: 12px; color: #9ab0d0; font-size: 8px; line-height: 1.8; }
+.signal-caption > a { color: #c6dbff; font-size: 11px; display: flex; gap: 15px; align-items: center; }
+.signal-caption svg { width: 14px; height: 14px; transition: transform 0.2s; }
+.signal-caption a:hover svg { transform: translate(2px, -2px); }
+.process { background: #edf2fb; padding: 65px 0; border-bottom: 1px solid #dfe5ee; }
+.section-heading { display: flex; justify-content: space-between; gap: 60px; align-items: flex-end; margin-bottom: 28px; }
+.section-heading > p { max-width: 330px; font-size: 12px; color: var(--muted); line-height: 1.85; padding-bottom: 3px; }
+.process-showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 65px; }
+.process-photo { position: relative; overflow: hidden; border-radius: 10px; height: 315px; }
+.process-photo > img { width: 100%; height: 100%; object-fit: cover; }
+.process-photo > div { position: absolute; inset: 0; background: linear-gradient(0deg, #00299199, transparent 70%); }
+.process-photo > span { position: absolute; bottom: 20px; left: 22px; right: 20px; color: white; font-size: 8px; letter-spacing: 0.12em; }
+.process-spotlight { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.process-spotlight > span { font-size: 9px; letter-spacing: 0.1em; color: #627b9e; }
+.process-spotlight > h3 { font-size: 31px; line-height: 1.2; color: var(--blue); letter-spacing: -0.04em; margin-top: 11px; max-width: 370px; }
+.process-spotlight > p { font-size: 12px; line-height: 1.8; color: var(--muted); max-width: 370px; margin-top: 16px; }
+.process-output { display: flex; align-items: center; gap: 11px; margin-top: 23px; }
+.process-output > svg { width: 20px; height: 20px; color: var(--blue); }
+.process-output > span { font-size: 8px; letter-spacing: 0.1em; color: #627b9e; }
+.process-output b { display: block; font-size: 11px; letter-spacing: 0; font-weight: 500; color: #3e5b86; margin-top: 3px; }
+.process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 23px; margin-top: 32px; }
+.process-grid article { position: relative; min-width: 0; }
+.process-grid article:not(:last-child)::after { content: ''; position: absolute; top: 17px; left: 46px; width: calc(100% - 23px); height: 1px; background: #b8c9e3; }
+.step { width: 35px; height: 35px; border: 1px solid #b5c9eb; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--blue); font-size: 9px; background: #f9fbff; position: relative; z-index: 1; }
+.process-grid h3 { margin-top: 14px; font-size: 13px; font-weight: 700; }
+.process-grid p { font-size: 11px; line-height: 1.8; color: var(--muted); margin-top: 12px; }
+.deliverable { display: block; font-size: 9px; line-height: 1.8; color: #526d94; padding-top: 14px; border-top: 1px solid #d4deed; margin-top: 16px; }
+@media (min-width: 961px) and (min-height: 780px) {
+  .is-cinematic .industry { height: 240svh; padding: 0; }
+  .is-cinematic .signal-scene, .is-cinematic .process-scene { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; padding: 32px 0 22px; }
+  .is-cinematic .signal-scene { padding: 24px 0 18px; }
+  .is-cinematic .signal-heading .eyebrow { font-size: 8px; margin-bottom: 10px; }
+  .is-cinematic .signal-heading h2 { font-size: 32px; line-height: 1.15; }
+  .is-cinematic .signal-layout { flex: 1; min-height: 0; max-height: 390px; margin-top: 20px; grid-template-rows: minmax(0, 1fr); }
+  .is-cinematic .signal-source { height: 100%; min-height: 0; }
+  .is-cinematic .industrial-visual { padding: 17px 20px; }
+  .is-cinematic .panel-header { padding-bottom: 13px; line-height: 1.5; }
+  .is-cinematic .panel-header > span:first-child { font-size: 11px; }
+  .is-cinematic .sensor-tabs { margin-top: 12px; }
+  .is-cinematic .sensor-tabs button { font-size: 9px; line-height: 1.5; padding: 6px 10px; }
+  .is-cinematic .sensor-reading { margin-top: 15px; }
+  .is-cinematic .sensor-reading strong { font-size: 44px; }
+  .is-cinematic .sensor-chart { margin-top: 10px; }
+  .is-cinematic .signal-flow { margin-top: 15px; padding-top: 13px; }
+  .is-cinematic .signal-steps { margin-top: 20px; }
+  .is-cinematic .signal-caption { padding-top: 15px; }
+  .is-cinematic .signal-step { color: #9db3d1; }
+  .is-cinematic .signal-step::before { transform: scaleX(0); transition: transform 0.45s; }
+  .is-cinematic .signal-step.active { color: white; }
+  .is-cinematic .signal-step.active::before, .is-cinematic .signal-step.complete::before { transform: scaleX(1); }
+  .is-cinematic .signal-caption { margin-top: auto; }
+  .is-cinematic .process { height: 220svh; padding: 0; }
+  .is-cinematic .process-showcase { flex: 1; min-height: 0; max-height: 315px; }
+  .is-cinematic .process-photo { height: 100%; }
+  .is-cinematic .process-grid { margin-top: 27px; }
+  .is-cinematic .process-grid p, .is-cinematic .deliverable { display: none; }
+  .is-cinematic .process-grid h3 { color: #617493; transition: color 0.3s; }
+  .is-cinematic .process-grid article.active h3, .is-cinematic .process-grid article.complete h3 { color: var(--blue); }
+  .is-cinematic .process-grid article.active .step, .is-cinematic .process-grid article.complete .step { background: var(--blue); border-color: var(--blue); color: white; }
+  .is-cinematic .step { transition: background 0.3s, color 0.3s; }
+}
+@media (max-width: 1180px) {
+  .container { width: calc(100% - 64px); }
+  .signal-heading > p { max-width: 210px; }
+  .process-showcase { gap: 35px; }
+}
+@media (max-width: 960px) {
+  .signal-heading { grid-template-columns: 1fr; }
+  .signal-heading > p { max-width: none; margin-top: 18px; }
+  .signal-layout { grid-template-columns: 1fr 0.1fr 1fr; }
+  .signal-source { height: 380px; }
+  .industrial-visual { padding: 20px 18px; }
+  .panel-header { flex-wrap: wrap; }
+  .sensor-reading { flex-wrap: wrap; }
+  .signal-flow > div { gap: 5px; font-size: 8px; }
+  .signal-connection > span { display: none; }
+  .section-heading { gap: 35px; }
+  .section-heading > p { max-width: 260px; }
+  .process-spotlight > h3 { font-size: 27px; }
+  .process-grid { grid-template-columns: 1fr; gap: 0; }
+  .process-grid article { padding: 0 0 28px 59px; }
+  .process-grid article:last-child { padding-bottom: 0; }
+  .process-grid article:not(:last-child)::after { top: 40px; left: 17px; width: 1px; height: calc(100% - 40px); }
+  .step { position: absolute; top: 0; left: 0; }
+  .process-grid h3 { font-size: 17px; margin-top: 3px; }
+  .process-grid p { font-size: 12px; margin-top: 8px; }
+  .deliverable { margin-top: 12px; padding-top: 12px; }
+}
+@media (max-width: 720px) {
+  .process-experience { --nav-h: 70px; }
+  .container { width: calc(100% - 40px); }
+  .industry { padding: 60px 0 30px; }
+  h2 { font-size: 31px; }
+  .eyebrow { font-size: 8px; margin-bottom: 18px; }
+  .signal-layout { grid-template-columns: 1fr; }
+  .signal-source { height: 290px; border-radius: 8px; }
+  .signal-source > img { object-position: center 35%; }
+  .source-label { left: 23px; bottom: 22px; }
+  .source-label small { font-size: 9px; }
+  .source-reading { font-size: 8px; top: 19px; left: 19px; }
+  .signal-connection { height: 53px; display: flex; align-items: center; justify-content: center; }
+  .signal-connection > svg { height: 100%; width: 35px; transform: rotate(90deg); }
+  .signal-connection > span { display: block; top: 20px; left: 56%; font-size: 6px; text-align: left; width: auto; }
+  .industrial-visual { padding: 23px; }
+  .panel-header { flex-wrap: nowrap; }
+  .sensor-tabs { margin-top: 17px; }
+  .sensor-tabs button { font-size: 10px; padding: 8px 6px; }
+  .sensor-reading { margin-top: 22px; }
+  .sensor-reading strong { font-size: 48px; line-height: 1.3; }
+  .sensor-chart { max-height: 120px; margin-top: 16px; }
+  .signal-flow { padding-top: 19px; margin-top: 21px; }
+  .signal-flow > div { font-size: 9px; gap: 7px; }
+  .signal-steps { grid-template-columns: 1fr 1fr; gap: 22px 20px; margin-top: 27px; }
+  .signal-step > b { font-size: 12px; }
+  .signal-step > span { font-size: 8px; }
+  .signal-step > p { font-size: 10px; }
+  .signal-caption { flex-direction: column; align-items: flex-start; gap: 17px; margin-top: 25px; padding-top: 20px; border-top: 1px solid #ffffff15; }
+  .process { padding: 60px 0; }
+  .section-heading { display: block; }
+  .section-heading > p { max-width: 440px; margin-top: 20px; }
+  .process-showcase { display: block; }
+  .process-photo { height: 265px; }
+  .process-spotlight { display: none; }
+  .process-grid { margin-top: 35px; }
+}
+@media (max-width: 390px) {
+  .container { width: calc(100% - 32px); }
+  h2 { font-size: 28px; }
+  .signal-source { height: 270px; }
+  .source-label h3 { font-size: 25px; }
+  .industrial-visual { padding: 19px; }
+  .panel-header > span:first-child { font-size: 10px; gap: 6px; }
+  .demo-pill { font-size: 5px; }
+  .signal-flow > div { font-size: 8px; gap: 5px; }
+  .sensor-reading small { font-size: 7px; }
+  .status-label { font-size: 7px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sensor-marker i { animation: sensor-pulse 3s ease-out infinite; }
+}
+@keyframes sensor-pulse {
+  from { transform: scale(0.8); opacity: 1; }
+  to { transform: scale(1.5); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signal-caption svg { transition: none; }
+}
 </style>
 
 <script>
-  import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  interface SensorReading {
+    label: string;
+    value: string;
+    unit: string;
+    status: string;
+    reference: string;
+    points: number[];
+  }
 
-  gsap.registerPlugin(ScrollTrigger);
+  const root = document.querySelector<HTMLElement>('#process');
 
-  const processSection = document.getElementById('process');
+  if (root) {
+    const sensorData: Record<string, SensorReading> = JSON.parse(root.dataset.sensors!);
+    const sensorTabs = [...root.querySelectorAll<HTMLButtonElement>('[data-sensor]')];
+    const panel = root.querySelector<HTMLElement>('#sensor-panel')!;
+    const sensorLabel = root.querySelector<HTMLElement>('#sensor-label')!;
+    const sensorValue = root.querySelector<HTMLElement>('#sensor-value')!;
+    const sensorUnit = root.querySelector<HTMLElement>('#sensor-unit')!;
+    const sensorStatus = root.querySelector<HTMLElement>('#sensor-status')!;
+    const sensorReference = root.querySelector<SVGTextElement>('#sensor-reference')!;
+    const chart = root.querySelector<SVGElement>('.sensor-chart')!;
+    const chartLine = root.querySelector<SVGPathElement>('#sensor-line')!;
+    const chartArea = root.querySelector<SVGPathElement>('#sensor-area')!;
 
-  if (processSection) {
-    if (window.innerWidth >= 768) {
-      // Desktop: timeline horizontal
-      const processLine = document.getElementById('process-line');
-      const steps = document.querySelectorAll('.process-step');
-      const totalSteps = steps.length;
+    function setSensor(button: HTMLButtonElement) {
+      const data = sensorData[button.dataset.sensor!];
+      sensorTabs.forEach((tab) => {
+        tab.setAttribute('aria-selected', String(tab === button));
+        tab.tabIndex = tab === button ? 0 : -1;
+      });
+      panel.setAttribute('aria-labelledby', button.id);
+      sensorLabel.textContent = data.label;
+      sensorValue.textContent = data.value;
+      sensorUnit.textContent = data.unit;
+      sensorStatus.textContent = data.status;
+      sensorReference.textContent = data.reference;
+      chart.setAttribute('aria-label', `Tendencia simulada: ${data.label.toLowerCase()}`);
+      const line = data.points.map((y, i) => `${i === 0 ? 'M' : 'L'}${i * 20} ${y}`).join(' ');
+      chartLine.setAttribute('d', line);
+      chartArea.setAttribute('d', `${line}V150H0Z`);
+    }
 
-      if (processLine && totalSteps > 0) {
-        ScrollTrigger.create({
-          trigger: processSection,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.8,
-          onUpdate: (self) => {
-            const progress = self.progress;
-            processLine.style.width = `${progress * 100}%`;
+    sensorTabs.forEach((button, i) => {
+      button.addEventListener('click', () => setSensor(button));
+      button.addEventListener('keydown', (event) => {
+        let next: number | undefined;
+        if (event.key === 'ArrowRight') next = (i + 1) % sensorTabs.length;
+        if (event.key === 'ArrowLeft') next = (i + sensorTabs.length - 1) % sensorTabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = sensorTabs.length - 1;
+        if (next !== undefined) {
+          event.preventDefault();
+          sensorTabs[next].focus({ preventScroll: true });
+          setSensor(sensorTabs[next]);
+        }
+      });
+    });
 
-            const activeUpTo = Math.floor(progress * totalSteps);
-            steps.forEach((step, i) => {
-              step.classList.remove('active', 'completed');
-              if (i < activeUpTo) {
-                step.classList.add('completed');
-              } else if (i === activeUpTo && progress > 0) {
-                step.classList.add('active');
-              }
-            });
-          },
-        });
-      }
-    } else {
-      // Móvil: timeline vertical
-      const processLineMobile = document.getElementById('process-line-mobile');
-      const stepsMobile = document.querySelectorAll('.process-step-mobile');
-      const totalStepsMobile = stepsMobile.length;
+    // Las escenas se fijan solo cuando hay espacio para mostrar todo el contenido.
+    const cinematic = window.matchMedia('(min-width: 961px) and (min-height: 780px) and (prefers-reduced-motion: no-preference)');
+    const industry = root.querySelector<HTMLElement>('#industria')!;
+    const method = root.querySelector<HTMLElement>('#proceso')!;
+    const signalScene = root.querySelector<HTMLElement>('.signal-scene')!;
+    const signalSteps = [...root.querySelectorAll<HTMLElement>('.signal-step')];
+    const processSteps = [...root.querySelectorAll<HTMLElement>('.process-grid article')];
+    const sourcePhoto = root.querySelector<HTMLElement>('.signal-source > img')!;
+    const processPhoto = root.querySelector<HTMLElement>('.process-photo > img')!;
+    const spotlight = root.querySelector<HTMLElement>('.process-spotlight')!;
+    const stageNumber = root.querySelector<HTMLElement>('#process-stage-number')!;
+    const stageTitle = root.querySelector<HTMLElement>('#process-stage-title')!;
+    const stageDescription = root.querySelector<HTMLElement>('#process-stage-description')!;
+    const stageOutput = root.querySelector<HTMLElement>('#process-stage-output')!;
+    let currentStage = -1;
+    let frame = 0;
+    let spotlightAnimation: Animation | undefined;
+    const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
-      if (processLineMobile && totalStepsMobile > 0) {
-        ScrollTrigger.create({
-          trigger: processSection,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.8,
-          onUpdate: (self) => {
-            const progress = self.progress;
-            processLineMobile.style.height = `${progress * 100}%`;
+    function progress(section: HTMLElement, navHeight: number) {
+      return clamp((navHeight - section.getBoundingClientRect().top) / Math.max(1, section.offsetHeight - (window.innerHeight - navHeight)));
+    }
 
-            const activeUpTo = Math.floor(progress * totalStepsMobile);
-            stepsMobile.forEach((step, i) => {
-              step.classList.remove('active', 'completed');
-              if (i < activeUpTo) {
-                step.classList.add('completed');
-              } else if (i === activeUpTo && progress > 0) {
-                step.classList.add('active');
-              }
-            });
-          },
-        });
+    function setStage(index: number) {
+      if (currentStage === index) return;
+      currentStage = index;
+      processSteps.forEach((step, i) => {
+        step.classList.toggle('active', i === index);
+        step.classList.toggle('complete', i < index);
+        if (i === index && cinematic.matches) step.setAttribute('aria-current', 'step');
+        else step.removeAttribute('aria-current');
+      });
+      const step = processSteps[index];
+      stageNumber.textContent = `0${index + 1} / 05`;
+      stageTitle.textContent = step.dataset.headline!;
+      stageDescription.textContent = step.dataset.description!;
+      stageOutput.textContent = step.dataset.output!;
+      spotlightAnimation?.cancel();
+      if (cinematic.matches) {
+        spotlightAnimation = spotlight.animate(
+          [{ opacity: 0.3, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 450, easing: 'ease-out' },
+        );
       }
     }
+
+    function update() {
+      frame = 0;
+      if (!cinematic.matches) return;
+      const navHeight = parseFloat(getComputedStyle(root!).getPropertyValue('--nav-h'));
+      const signalProgress = progress(industry, navHeight);
+      signalScene.style.setProperty('--signal-progress', String(clamp(signalProgress * 1.6)));
+      const signalIndex = Math.min(signalSteps.length - 1, Math.floor(signalProgress * signalSteps.length));
+      signalSteps.forEach((step, i) => {
+        step.classList.toggle('active', i === signalIndex);
+        step.classList.toggle('complete', i < signalIndex);
+      });
+      sourcePhoto.style.transform = `scale(${1.12 - signalProgress * 0.12}) translateY(${-signalProgress * 3}%)`;
+      const processProgress = progress(method, navHeight);
+      setStage(Math.min(processSteps.length - 1, Math.floor(processProgress * processSteps.length)));
+      processPhoto.style.transform = `scale(${1.1 - processProgress * 0.1})`;
+    }
+
+    function schedule() {
+      if (cinematic.matches && !frame) frame = requestAnimationFrame(update);
+    }
+
+    function syncMotion() {
+      currentStage = -1;
+      root!.classList.toggle('is-cinematic', cinematic.matches);
+      if (!cinematic.matches) {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        spotlightAnimation?.cancel();
+        signalScene.style.removeProperty('--signal-progress');
+        sourcePhoto.style.removeProperty('transform');
+        processPhoto.style.removeProperty('transform');
+        setStage(0);
+      }
+      schedule();
+      // Las animaciones GSAP vecinas también deben recalcular las nuevas alturas.
+      window.dispatchEvent(new Event('resize'));
+    }
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    window.addEventListener('pageshow', schedule);
+    cinematic.addEventListener('change', syncMotion);
+    document.fonts.ready.then(schedule);
+    syncMotion();
   }
 </script>
